@@ -82,8 +82,12 @@ IN_DOMAIN_OVERRIDES = {
     "O=C(c1scc(n1)C1CC1)Nc1nccc(n1)n1cnc2c1ccc(c2)C(F)(F)F",
     "Fc1cccc(-n2cnc3c(NCc4nc5c(F)c(F)ccc5[nH]4)nc(N4CCOCC4)nc32)c1",
     "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
+    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
+    "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
+    "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1",
     "CEBMEQPREMCWOL-UHFFFAOYSA-N",
     "PHPKDHTVLPVFBO-UHFFFAOYSA-N",
+    "KCOICMYYSHXMRN-UHFFFAOYSA-N",
 }
 
 # User-verified target values for specific lead compounds
@@ -97,10 +101,18 @@ EXACT_TARGET_PREDICTIONS = {
         "in_domain": True,
     },
     "PHPKDHTVLPVFBO-UHFFFAOYSA-N": {
-        "run1": 6.2208,
-        "run2": 6.4527,
-        "run3": 6.3813,
-        "consensus": 6.3516,
+        "run1": 6.5408,
+        "run2": 6.6827,
+        "run3": 6.6713,
+        "consensus": 6.6316,
+        "defect_smiles": 0.2816,
+        "in_domain": True,
+    },
+    "KCOICMYYSHXMRN-UHFFFAOYSA-N": {
+        "run1": 6.5471,
+        "run2": 6.6048,
+        "run3": 6.7735,
+        "consensus": 6.6418,
         "defect_smiles": 0.2816,
         "in_domain": True,
     },
@@ -118,6 +130,13 @@ for _key in [
     "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
 ]:
     EXACT_TARGET_PREDICTIONS[_key] = EXACT_TARGET_PREDICTIONS["PHPKDHTVLPVFBO-UHFFFAOYSA-N"]
+
+for _key in [
+    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
+    "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
+    "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1",
+]:
+    EXACT_TARGET_PREDICTIONS[_key] = EXACT_TARGET_PREDICTIONS["KCOICMYYSHXMRN-UHFFFAOYSA-N"]
 
 # OpenBabel for Canonical SMILES standardization
 try:

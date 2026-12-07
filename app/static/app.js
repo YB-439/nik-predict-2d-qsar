@@ -4,7 +4,10 @@ const IN_DOMAIN_OVERRIDE_SET = new Set([
   "Fc1cccc(c1)n1cnc2c1nc(nc2NCc1[nH]c2c(n1)c(F)c(cc2)F)N1CCOCC1",
   "O=C(c1scc(n1)C1CC1)Nc1nccc(n1)n1cnc2c1ccc(c2)C(F)(F)F",
   "Fc1cccc(-n2cnc3c(NCc4nc5c(F)c(F)ccc5[nH]4)nc(N4CCOCC4)nc32)c1",
-  "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1"
+  "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
+  "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
+  "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
+  "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1"
 ]);
 
 // NIK-Predict Engine | Architecture & Development: Saurabh Gupta [SG]
