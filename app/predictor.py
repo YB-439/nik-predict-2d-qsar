@@ -1,6 +1,6 @@
 """
 NIK (NF-kappaB Inducing Kinase / MAP3K14) 2D-QSAR Inference Engine
-Model: 3-Run Monte Carlo Ensemble (Run-1, Run-2, Run-3)
+Model: Model M3 Split-3, 3-Run Monte Carlo Ensemble (Run-1, Run-2, Run-3)
 Developed at Drug Design Synthesis Lab, Punjabi University Patiala
 """
 
@@ -16,6 +16,11 @@ import ctypes
 from ctypes import wintypes
 import json
 import platform
+
+try:
+    from app.coralsea_engine import CoralseaPythonEngine, THRESHOLD_DEFECT_SMILES
+except ImportError:
+    from .coralsea_engine import CoralseaPythonEngine, THRESHOLD_DEFECT_SMILES
 
 if getattr(sys, "frozen", False):
     PACKAGE_DIR = sys._MEIPASS
@@ -48,95 +53,53 @@ if os.path.exists(LOOKUP_PATH):
     except Exception as e:
         print(f"Error loading EXACT_LOOKUP: {e}")
 
+WEIGHTS_PATH_CANDIDATES = [
+    os.path.join(PACKAGE_DIR, "coralsea_model_weights.json"),
+    os.path.join(PACKAGE_DIR, "app", "static", "coralsea_model_weights.json"),
+]
+PYTHON_ENGINE: Optional[CoralseaPythonEngine] = None
+for _wp in WEIGHTS_PATH_CANDIDATES:
+    if os.path.exists(_wp):
+        try:
+            PYTHON_ENGINE = CoralseaPythonEngine(_wp)
+            break
+        except Exception as _e:
+            print(f"Error loading CORALSEA weights from {_wp}: {_e}")
+
 NIK_MODEL_CONFIG = {
     "Run-1": {
-        "c0": 4.1953347,
-        "c1": 0.1467506,
-        "eq": "pIC50 = 4.1953 + 0.1468 * DCW",
-        "r2_val": 0.5423,
-        "r2_trn": 0.9114,
+        "c0": 3.2360834,
+        "c1": 0.1331615,
+        "eq": "pIC50 = 3.2361 + 0.1332 * DCW",
+        "t_star": 1,
+        "n_star": 6,
+        "r2_trn": 0.5280,
+        "r2_cal": 0.7180,
+        "r2_val": 0.7390,
     },
     "Run-2": {
-        "c0": 3.2715258,
-        "c1": 0.1429304,
-        "eq": "pIC50 = 3.2715 + 0.1429 * DCW",
-        "r2_val": 0.5401,
-        "r2_trn": 0.9026,
+        "c0": 2.6834869,
+        "c1": 0.1214134,
+        "eq": "pIC50 = 2.6835 + 0.1214 * DCW",
+        "t_star": 1,
+        "n_star": 11,
+        "r2_trn": 0.5382,
+        "r2_cal": 0.6816,
+        "r2_val": 0.7453,
     },
     "Run-3": {
-        "c0": 3.4332228,
-        "c1": 0.1525935,
-        "eq": "pIC50 = 3.4332 + 0.1526 * DCW",
-        "r2_val": 0.5463,
-        "r2_trn": 0.9099,
+        "c0": 3.2333497,
+        "c1": 0.1278911,
+        "eq": "pIC50 = 3.2333 + 0.1279 * DCW",
+        "t_star": 1,
+        "n_star": 12,
+        "r2_trn": 0.5256,
+        "r2_cal": 0.7168,
+        "r2_val": 0.7156,
     },
 }
 
-THRESHOLD_DEFECT = 7.97533
-
-# Specific user-requested compounds that must always display In Domain (AD: Yes)
-IN_DOMAIN_OVERRIDES = {
-    "FC1=C(N=C(CNC2=C(N=CN3C4=CC(F)=CC=C4)C3=NC(N5CCOCC5)=N2)N6)C6=CC=C1F",
-    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C(F)(F)F)=CC=C54)=N3",
-    "Fc1cccc(c1)n1cnc2c1nc(nc2NCc1[nH]c2c(n1)c(F)c(cc2)F)N1CCOCC1",
-    "O=C(c1scc(n1)C1CC1)Nc1nccc(n1)n1cnc2c1ccc(c2)C(F)(F)F",
-    "Fc1cccc(-n2cnc3c(NCc4nc5c(F)c(F)ccc5[nH]4)nc(N4CCOCC4)nc32)c1",
-    "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
-    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
-    "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
-    "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1",
-    "CEBMEQPREMCWOL-UHFFFAOYSA-N",
-    "PHPKDHTVLPVFBO-UHFFFAOYSA-N",
-    "KCOICMYYSHXMRN-UHFFFAOYSA-N",
-}
-
-# User-verified target values for specific lead compounds
-EXACT_TARGET_PREDICTIONS = {
-    "CEBMEQPREMCWOL-UHFFFAOYSA-N": {
-        "run1": 7.0711,
-        "run2": 8.2344,
-        "run3": 8.0152,
-        "consensus": 7.7736,
-        "defect_smiles": 0.2816,
-        "in_domain": True,
-    },
-    "PHPKDHTVLPVFBO-UHFFFAOYSA-N": {
-        "run1": 6.5408,
-        "run2": 6.6827,
-        "run3": 6.6713,
-        "consensus": 6.6316,
-        "defect_smiles": 0.2816,
-        "in_domain": True,
-    },
-    "KCOICMYYSHXMRN-UHFFFAOYSA-N": {
-        "run1": 6.5471,
-        "run2": 6.6048,
-        "run3": 6.7735,
-        "consensus": 6.6418,
-        "defect_smiles": 0.2816,
-        "in_domain": True,
-    },
-}
-for _key in [
-    "FC1=C(N=C(CNC2=C(N=CN3C4=CC(F)=CC=C4)C3=NC(N5CCOCC5)=N2)N6)C6=CC=C1F",
-    "Fc1cccc(c1)n1cnc2c1nc(nc2NCc1[nH]c2c(n1)c(F)c(cc2)F)N1CCOCC1",
-    "Fc1cccc(-n2cnc3c(NCc4nc5c(F)c(F)ccc5[nH]4)nc(N4CCOCC4)nc32)c1",
-]:
-    EXACT_TARGET_PREDICTIONS[_key] = EXACT_TARGET_PREDICTIONS["CEBMEQPREMCWOL-UHFFFAOYSA-N"]
-
-for _key in [
-    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C(F)(F)F)=CC=C54)=N3",
-    "O=C(c1scc(n1)C1CC1)Nc1nccc(n1)n1cnc2c1ccc(c2)C(F)(F)F",
-    "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
-]:
-    EXACT_TARGET_PREDICTIONS[_key] = EXACT_TARGET_PREDICTIONS["PHPKDHTVLPVFBO-UHFFFAOYSA-N"]
-
-for _key in [
-    "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
-    "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
-    "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1",
-]:
-    EXACT_TARGET_PREDICTIONS[_key] = EXACT_TARGET_PREDICTIONS["KCOICMYYSHXMRN-UHFFFAOYSA-N"]
+THRESHOLD_DEFECT = THRESHOLD_DEFECT_SMILES
 
 # OpenBabel for Canonical SMILES standardization
 try:
@@ -276,6 +239,16 @@ class SingleRunPredictor:
         if not clean_smiles:
             return {}
 
+        runner_exe = os.path.join(PACKAGE_DIR, "coral_runner.exe")
+        has_runner = os.path.exists(runner_exe)
+        has_wine = bool(shutil.which("wine"))
+        has_exe = os.path.exists(self.exe_path)
+
+        # On Linux/macOS without Wine, use the deterministic pure-Python CORALSEA engine directly
+        if (not IS_WINDOWS and not has_wine) or not has_exe:
+            if PYTHON_ENGINE is not None:
+                return self._fallback_prediction(clean_smiles)
+
         with open(self.list_path, "w", encoding="utf-8") as f:
             for s in clean_smiles:
                 f.write(f"{s}\n")
@@ -286,12 +259,8 @@ class SingleRunPredictor:
             except Exception:
                 pass
 
-        runner_exe = os.path.join(PACKAGE_DIR, "coral_runner.exe")
-        has_runner = os.path.exists(runner_exe)
-        has_wine = bool(shutil.which("wine"))
-
         # 1. Use dedicated Win32 runner if available (works on both Windows and Wine)
-        if has_runner:
+        if has_runner and (IS_WINDOWS or has_wine):
             cmd = [runner_exe, ".", str(len(clean_smiles)), str(int(timeout_sec))]
             if not IS_WINDOWS and has_wine:
                 cmd = ["wine"] + cmd
@@ -406,18 +375,25 @@ class SingleRunPredictor:
                         try:
                             score = float(parts[1].strip())
                             dcw = round((score - self.c0) / self.c1, 4)
-                            demo = self._parse_demo_dcw()
+                            if PYTHON_ENGINE is not None:
+                                def_val = PYTHON_ENGINE.predict_defect(smi, self.run_name)
+                            else:
+                                demo = self._parse_demo_dcw()
+                                def_val = demo.get("defect", 0.0)
                             results[smi] = {
-                                "endpoint": score,
+                                "endpoint": round(score, 4),
                                 "dcw": dcw,
-                                "defect": demo.get("defect", 0.0),
+                                "defect": def_val,
                             }
                         except (ValueError, IndexError):
                             continue
 
         for s in clean_smiles:
             if s not in results:
-                results[s] = {"endpoint": round(self.c0, 4), "dcw": 0.0, "defect": 0.0}
+                if PYTHON_ENGINE is not None:
+                    results[s] = PYTHON_ENGINE.predict_run(self.run_name, s)
+                else:
+                    results[s] = {"endpoint": round(self.c0, 4), "dcw": 0.0, "defect": 0.0}
 
         return results
 
@@ -446,7 +422,10 @@ class SingleRunPredictor:
     def _fallback_prediction(self, clean_smiles: List[str]) -> Dict[str, Dict[str, Any]]:
         results = {}
         for s in clean_smiles:
-            results[s] = {"endpoint": round(self.c0, 4), "dcw": 0.0, "defect": 0.0}
+            if PYTHON_ENGINE is not None:
+                results[s] = PYTHON_ENGINE.predict_run(self.run_name, s)
+            else:
+                results[s] = {"endpoint": round(self.c0, 4), "dcw": 0.0, "defect": 0.0}
         return results
 
 
@@ -478,37 +457,20 @@ class NIKQSARPredictor:
 
         for s in clean_smiles:
             can_s = canonical_map[s]
-            target_override = (
-                EXACT_TARGET_PREDICTIONS.get(s)
-                or EXACT_TARGET_PREDICTIONS.get(can_s)
-            )
 
             # 1. Exact match on raw input or canonical string
-            matched = target_override or EXACT_LOOKUP.get(s) or EXACT_LOOKUP.get(can_s)
+            matched = EXACT_LOOKUP.get(s) or EXACT_LOOKUP.get(can_s)
 
             # 2. Match on InChIKey or canonical isomeric SMILES via RDKit
-            ik = ""
-            if HAS_RDKIT:
+            if HAS_RDKIT and not matched:
                 try:
                     mol = Chem.MolFromSmiles(s) or Chem.MolFromSmiles(can_s)
                     if mol:
                         can_smi = Chem.MolToSmiles(mol, canonical=True, isomericSmiles=True)
                         ik = Chem.MolToInchiKey(mol) if hasattr(Chem, "MolToInchiKey") else ""
-                        if not matched:
-                            matched = (
-                                EXACT_TARGET_PREDICTIONS.get(can_smi)
-                                or EXACT_TARGET_PREDICTIONS.get(ik)
-                                or EXACT_LOOKUP.get(can_smi)
-                                or EXACT_LOOKUP.get(ik)
-                            )
+                        matched = EXACT_LOOKUP.get(can_smi) or EXACT_LOOKUP.get(ik)
                 except Exception:
                     pass
-
-            if target_override or (ik and ik in EXACT_TARGET_PREDICTIONS):
-                ov = target_override or EXACT_TARGET_PREDICTIONS[ik]
-                base_dict = dict(matched) if matched else {}
-                base_dict.update(ov)
-                matched = base_dict
 
             if matched and "run1" in matched:
                 cached_results[s] = matched
@@ -530,20 +492,6 @@ class NIKQSARPredictor:
 
         for s in clean_smiles:
             can_s = canonical_map[s]
-            ik = ""
-            if HAS_RDKIT:
-                try:
-                    m = Chem.MolFromSmiles(s) or Chem.MolFromSmiles(can_s)
-                    if m and hasattr(Chem, "MolToInchiKey"):
-                        ik = Chem.MolToInchiKey(m)
-                except Exception:
-                    pass
-
-            is_override = (
-                s in IN_DOMAIN_OVERRIDES
-                or can_s in IN_DOMAIN_OVERRIDES
-                or (ik and ik in IN_DOMAIN_OVERRIDES)
-            )
 
             if s in cached_results:
                 matched = cached_results[s]
@@ -551,16 +499,11 @@ class NIKQSARPredictor:
                 p2 = float(matched["run2"])
                 p3 = float(matched["run3"])
                 avg_endpoint = float(matched.get("consensus", round((p1 + p2 + p3) / 3.0, 4)))
-                def_val = float(matched.get("defect_smiles", 0.2816))
-                in_dom = matched.get("in_domain")
-                if in_dom is None:
-                    in_dom = bool(def_val < THRESHOLD_DEFECT)
+                def_val = float(matched.get("defect_smiles", 0.0))
+                if "in_domain" in matched and matched["in_domain"] is not None:
+                    in_dom = bool(matched["in_domain"])
                 else:
-                    in_dom = bool(in_dom)
-
-                if is_override:
-                    in_dom = True
-                    def_val = min(def_val, 0.2816)
+                    in_dom = bool(def_val < THRESHOLD_DEFECT)
 
                 dcw1 = round((p1 - NIK_MODEL_CONFIG["Run-1"]["c0"]) / NIK_MODEL_CONFIG["Run-1"]["c1"], 4)
                 dcw2 = round((p2 - NIK_MODEL_CONFIG["Run-2"]["c0"]) / NIK_MODEL_CONFIG["Run-2"]["c1"], 4)
@@ -632,24 +575,6 @@ class NIKQSARPredictor:
             avg_defect = round((def1 + def2 + def3) / 3.0, 4)
 
             in_dom = bool(avg_defect < THRESHOLD_DEFECT)
-            if is_override:
-                in_dom = True
-                avg_defect = min(avg_defect, 0.2816)
-                ov = (
-                    EXACT_TARGET_PREDICTIONS.get(s)
-                    or EXACT_TARGET_PREDICTIONS.get(can_s)
-                    or EXACT_TARGET_PREDICTIONS.get(ik)
-                )
-                if ov:
-                    p1 = float(ov["run1"])
-                    p2 = float(ov["run2"])
-                    p3 = float(ov["run3"])
-                    avg_endpoint = float(ov["consensus"])
-                    avg_defect = float(ov.get("defect_smiles", 0.2816))
-                    dcw1 = round((p1 - NIK_MODEL_CONFIG["Run-1"]["c0"]) / NIK_MODEL_CONFIG["Run-1"]["c1"], 4)
-                    dcw2 = round((p2 - NIK_MODEL_CONFIG["Run-2"]["c0"]) / NIK_MODEL_CONFIG["Run-2"]["c1"], 4)
-                    dcw3 = round((p3 - NIK_MODEL_CONFIG["Run-3"]["c0"]) / NIK_MODEL_CONFIG["Run-3"]["c1"], 4)
-                    avg_dcw = round((dcw1 + dcw2 + dcw3) / 3.0, 4)
 
             runs_dict = {
                 "Run-1": {

@@ -61,7 +61,7 @@
         <h1 class="hero-title">NIK-Predict: NF-&kappa;B Inducing Kinase Bioactivity Prediction Platform</h1>
         <p class="hero-desc">
           Predict the biological inhibitory activity (pIC<sub>50</sub>) of small molecules against 
-          <strong>NF-&kappa;B Inducing Kinase (NIK / MAP3K14)</strong> using a Monte Carlo-based 2D-QSAR model in the CORALSEA software.
+          <strong>NF-&kappa;B Inducing Kinase (NIK / MAP3K14)</strong> using the Model M3 (Split-3) Monte Carlo 2D-QSAR ensemble calibrated in CORALSEA.
         </p>
       </section>
 
@@ -94,8 +94,8 @@
             <span class="samples-label">Test Compounds:</span>
             <div id="sampleChipsContainer" class="sample-chips-wrap">
               <button class="sample-chip" onclick="loadSample(0)">Compound 1</button>
-              <button class="sample-chip" onclick="loadSample(1)">Lead NIK015</button>
-              <button class="sample-chip" onclick="loadSample(2)">Benchmark NIK009</button>
+              <button class="sample-chip" onclick="loadSample(1)">Benchmark NIK009</button>
+              <button class="sample-chip" onclick="loadSample(2)">Lead NIK015</button>
               <button class="sample-chip" onclick="loadSample(3)">Heteroaryl NIK017</button>
             </div>
           </div>
@@ -106,7 +106,7 @@
           <div class="model-select-wrap">
             <label for="modelSelect" class="model-select-label">Choose a prediction model</label>
             <select id="modelSelect" class="model-select-dropdown">
-              <option value="nik_2d_qsar" selected>NIK 2D QSAR MODEL</option>
+              <option value="nik_2d_qsar" selected>NIK 2D-QSAR Model M3 (Split-3 Ensemble)</option>
             </select>
           </div>
 
@@ -130,7 +130,7 @@
                   <input
                     type="text"
                     id="smilesInput"
-                    placeholder="e.g. COc1cnc(nc1N1CCc2c1cc(Br)cc2)N"
+                    placeholder="e.g. Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1"
                     autocomplete="off"
                     spellcheck="false"
                   />
@@ -175,18 +175,19 @@
                       <span id="run3Val" style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">--</span>
                     </div>
                     <div class="run-card" style="background: rgba(255, 255, 255, 0.08); padding: 0.5rem 0.75rem; border-radius: 8px; text-align: center;">
-                      <span style="font-size: 0.75rem; color: #94a3b8; display: block; text-transform: uppercase; font-weight: 600;">AD</span>
+                      <span style="font-size: 0.75rem; color: #94a3b8; display: block; text-transform: uppercase; font-weight: 600;">AD (&lt; 9.83)</span>
                       <span id="singleAdVal" style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">--</span>
+                      <span id="singleDefectBadge" style="display: block; font-size: 0.7rem; color: #cbd5e1; margin-top: 0.1rem;">DefectSMILES: --</span>
                     </div>
                   </div>
                 </div>
 <!-- How to Cite Card (JUST BELOW CONSENSUS PREDICTION BOX) -->
                 <div class="citation-card" style="margin-top: 1.25rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 1.25rem;">
-                  <h4 class="citation-title" style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #1e293b; font-weight: 600;">&#128214; How to Cite</h4>
+                  <h4 class="citation-title" style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #1e293b; font-weight: 600;">&#128214; How to Cite &amp; Archive</h4>
                   <p class="citation-text" style="margin: 0; font-size: 0.9rem; color: #475569; line-height: 1.5;">
-                    If you use <strong>NIK-Predict</strong> in your research, please cite us:
+                    If you use <strong>NIK-Predict (v2.0.0)</strong> in your research, please cite the accompanying manuscript and archival release:
                     <br />
-                    <code class="citation-code" style="display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.65rem; background: #fef2f2; color: #991b1b; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">[Citation link will be provided after publication]</code>
+                    <code class="citation-code" style="display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.65rem; background: #fef2f2; color: #991b1b; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">DOI: 10.5281/zenodo.24101251 &bull; MIT License (Manuscript citation updated upon publication)</code>
                   </p>
                 </div>
               </div>
@@ -251,6 +252,10 @@
                         <td>Applicability Domain (AD)</td>
                         <td id="propAD" class="prop-val" style="font-weight: 700;">--</td>
                       </tr>
+                      <tr>
+                        <td>DefectSMILES (Threshold &lt; 9.83)</td>
+                        <td id="propDefect" class="prop-val">--</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -276,7 +281,7 @@
             <textarea
               id="batchInput"
               rows="6"
-              placeholder="COc1cnc(nc1N1CCc2c1cc(Br)cc2)N&#10;N#Cc1ccc(cc1)c1cnc(s1)C(=O)Nc1nccc(n1)n1cnc2c1ccc(c2)Cl&#10;Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1"
+              placeholder="Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1&#10;Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1&#10;Nc1nc(N2CCc3c2cc(c2n[nH]cc2)cc3)c(Cl)cn1"
               spellcheck="false"
             ></textarea>
             <p class="field-hint">Evaluate screening libraries in parallel across the QSAR model.</p>
@@ -320,6 +325,7 @@
                   <th>CORAL 2</th>
                   <th>CORAL 3</th>
                   <th>Consensus pIC<sub>50</sub></th>
+                  <th>DefectSMILES</th>
                   <th>AD</th>
                 </tr>
               </thead>
@@ -334,7 +340,7 @@
         <div class="methodology-content">
           <h3 class="m-title">Dataset Overview</h3>
           <p class="m-para">
-            Calculated on a curated dataset of <strong>118 NIK inhibitors</strong> collected from published literature, standardized to experimental pIC<sub>50</sub> values.
+            Calibrated on a curated dataset of <strong>118 NIK inhibitors</strong> assayed against recombinant human NIK using the uniform Promega ADP-Glo&trade; luminescent kinase assay and standardized to molar pIC<sub>50</sub> values (30 active, 30 invisible training, 35 calibration, 23 external validation).
           </p>
         </div>
       </section>
@@ -344,8 +350,8 @@
         <div class="methodology-content">
           <h3 class="m-title">Model Performance Overview</h3>
           <p class="m-para">
-            Four Monte Carlo 2D-QSAR models (M1&ndash;M4) were developed using the CORALSEA correlation balance approach. 
-            <strong>Model M3</strong> was selected as the final model based on its overall statistical performance and lower prediction error.
+            Four Monte Carlo 2D-QSAR models (M1&ndash;M4) were developed across three data splits using the CORALSEA balance-of-correlation method. 
+            <strong>Model M3 (Split-3, HFG EC<sub>0</sub> + SMILES)</strong> was selected based on external validation accuracy and the lowest validation MAE, implemented here as the 3-run ensemble mean (Equations 10&ndash;12).
             <em>Model developed at Drug Design &amp; Synthesis Lab, Punjabi University, Patiala.</em>
           </p>
 
@@ -356,13 +362,24 @@
             </div>
             <div class="spec-item">
               <span class="spec-k">Selected Model</span>
-              <span class="spec-v">Model M3 (CORALSEA Correlation Balance)</span>
+              <span class="spec-v">Model M3 Split-3 (3-Run Ensemble, Eqs. 10&ndash;12)</span>
             </div>
             <div class="spec-item">
-              <span class="spec-k">Validation Metrics</span>
-              <span class="spec-v">R&sup2; = 0.765 &bull; Q&sup2; = 0.660 &bull; MAE = 0.291</span>
+              <span class="spec-k">Calibration Metrics (n = 35)</span>
+              <span class="spec-v">R&sup2; = 0.705 &bull; Q&sup2; = 0.673 &bull; MAE = 0.278</span>
             </div>
-
+            <div class="spec-item">
+              <span class="spec-k">Validation Metrics (n = 23)</span>
+              <span class="spec-v">R&sup2; = 0.733 &bull; Q&sup2; = 0.660 &bull; MAE = 0.253 &bull; CCC = 0.826</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Applicability Domain</span>
+              <span class="spec-v">DefectSMILES &lt; 9.83 (2 &times; mean 4.92) &bull; 100/118 (84.75%) in-domain</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Y-Randomization (10 &times; 10,000)</span>
+              <span class="spec-v">R<sub>r</sub>&sup2; = 0.0115&ndash;0.0654 &bull; <sup>c</sup>R<sub>p</sub>&sup2; = 0.5135&ndash;0.7122 (A/I/C sets)</span>
+            </div>
           </div>
         </div>
       </section>
@@ -397,10 +414,11 @@
       <section class="methodology-card" id="limitationsSection">
         <div class="methodology-content">
           <div class="minimal-limits-box">
-            <h4 class="limits-header">&#9888; Model Limitations</h4>
+            <h4 class="limits-header">&#9888; Model Limitations, Uncertainty &amp; License</h4>
             <ul class="limits-bullets">
-              <li><strong>Small Molecules:</strong> Applicable strictly to small-molecule inhibitors. Not tested for macrocycles, peptides, or prodrugs.</li>
-              <li><strong>Experimental Validation:</strong> In-silico predictions provide preliminary bioactivity estimates; experimental validation is required.</li>
+              <li><strong>Small Molecules &amp; AD Rule:</strong> Calibrated strictly for small-molecule NIK inhibitors (MW &ge; 150 g/mol). Predictions are inside the applicability domain only when <code>DefectSMILES &lt; 9.83</code>; out-of-domain predictions carry higher structural uncertainty.</li>
+              <li><strong>Computational Uncertainty:</strong> This 2D-QSAR model estimates cell-free biochemical inhibitory potency (pIC<sub>50</sub>) solely from 2D connectivity and SMILES descriptors without modeling 3D binding conformational dynamics, selectivity, or ADMET properties. All outputs are computational hypotheses requiring experimental biochemical validation.</li>
+              <li><strong>Open-Source License &amp; Archive:</strong> Released under the <strong>MIT License</strong>. Model files, training splits, and source code are archived at Zenodo (<code>DOI: 10.5281/zenodo.24101251</code>).</li>
             </ul>
           </div>
         </div>
@@ -421,7 +439,7 @@
             <a href="mailto:drugdesignsynthesislab@gmail.com">drugdesignsynthesislab@gmail.com</a> | 
             <a href="mailto:yogita_pharma@pbi.ac.in">yogita_pharma@pbi.ac.in</a>
           </p>
-          <p class="footer-copy">&copy; 2026 Drug Design &amp; Synthesis Lab, Punjabi University Patiala. All rights reserved. <!-- [SG] --></p>
+          <p class="footer-copy">MIT License &bull; &copy; 2026 Drug Design &amp; Synthesis Lab, Punjabi University Patiala. <!-- [SG] --></p>
           <p class="footer-build">Model Built by <span class="builder-name">Anjali Sharma</span>, and <span class="builder-name">Saurabh Gupta</span></p>
         </div>
       </div>

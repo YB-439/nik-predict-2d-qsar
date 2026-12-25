@@ -7,7 +7,7 @@ SMILES is used in the model
 
 Data from SMILES-file (#TrainingSet.txt)
 Threshold=2
-The number of active SMILES attributes (ASA) =205
+The number of active SMILES attributes (ASA) =194
 
 Index of ideality of correlation (IIC) has been involved
 for the Monte Carlo optimization, IIC-weight = 0.3000)
@@ -34,16 +34,16 @@ e0 (vertex degree) are used
 IMPORTANT: In the case of classic scheme W%=N101/Nall, otherwise W%=N111/Nall
 Percent of ASA with presence in all sets (W%) =93
 
-Defect of Split = 135.75
+Defect of Split = 149.19
 
 Intercept (c0) and slope (c1) calculated for each set individually:
-Training set   : c0=   4.09147 c1=   0.06443
-InvTraining set: c0=   2.68189 c1=   0.10259
-Calibration set: c0=   4.03224 c1=   0.06722
+Training set   : c0=   3.97366 c1=   0.05725
+InvTraining set: c0=   0.72620 c1=   0.11666
+Calibration set: c0=   3.45553 c1=   0.06853
 
 Slope and intesept calculated with training set give the model:
 
-Endpoint =   4.0914712 (± 0.0923662) +    0.0644289 (± 0.0024599) * DCW(2,30)
+Endpoint =   3.9736598 (± 0.1305947) +    0.0572501 (± 0.0030440) * DCW(2,30)
 %%%
 
 Statistical characteristics of the model:
@@ -66,20 +66,20 @@ Y-randomization TEST can be useful for regression models,
 but for classification models the test is probably unuseful.
 
                                  :  A     :  P     :  C 
-                                 :      36:      35:      36
-                                 :  0.2871:  0.2870:  0.7904
-                                1:  0.0623:  0.0276:  0.1041
-                                2:  0.0181:  0.0211:  0.0139
-                                3:  0.0029:  0.0118:  0.0006
-                                4:  0.0720:  0.0338:  0.0323
-                                5:  0.0701:  0.0128:  0.0000
-                                6:  0.0236:  0.1330:  0.0023
-                                7:  0.0075:  0.0188:  0.0040
-                                8:  0.0000:  0.0015:  0.0500
-                                9:  0.0157:  0.0135:  0.0296
-                               10:  0.0172:  0.0006:  0.0278
-Rr2, i.e. average randomized R   :  0.0290:  0.0275:  0.0265
-   CRp2=R*sqrt(R2-Rr2) [1]       :  0.2722:  0.2730:  0.7771:
+                                 :      30:      30:      35
+                                 :  0.3026:  0.4370:  0.5949
+                                1:  0.0170:  0.0560:  0.0100
+                                2:  0.0104:  0.0050:  0.0008
+                                3:  0.0190:  0.0062:  0.0000
+                                4:  0.0419:  0.1006:  0.0221
+                                5:  0.1362:  0.0107:  0.0132
+                                6:  0.0314:  0.0973:  0.0155
+                                7:  0.0019:  0.1077:  0.0343
+                                8:  0.0007:  0.0184:  0.0008
+                                9:  0.0087:  0.0590:  0.0798
+                               10:  0.0049:  0.0022:  0.0100
+Rr2, i.e. average randomized R   :  0.0272:  0.0463:  0.0187
+   CRp2=R*sqrt(R2-Rr2) [1]       :  0.2887:  0.4132:  0.5855:
 
  CRp2 should be greater 0.5 [1]
 
@@ -102,35 +102,35 @@ REFERNCES
     (2017) Science of the Total Environment, 586, 466-472.
 
 The range of endpoint:
-Min=  4.5 Max= 10.1 Middle=  7.3
+Min=  4.5 Max=  8.3 Middle=  6.4
 
-n           =      36
-r2          =    0.7904
-r02         =    0.7149
-rr02        =    0.7895
-(r2-r02)/r2 =    0.0955 should be < 0.1 [1]
-(r2-rr02)/r2=    0.0012 should be < 0.1 [1]
-k           =    0.9909 should be 0.85 <  k < 1.15 [1]
-kk          =    1.0075 should be 0.85 < kk < 1.15 [1]
-Rm2(test)   =    0.5732 should be > 0.5 [2]
+n           =      35
+r2          =    0.5949
+r02         =   -0.0062
+rr02        =    0.5791
+(r2-r02)/r2 =    1.0105 should be < 0.1 [1]
+(r2-rr02)/r2=    0.0266 should be < 0.1 [1]
+k           =    0.9945 should be 0.85 <  k < 1.15 [1]
+kk          =    1.0020 should be 0.85 < kk < 1.15 [1]
+Rm2(test)   =    0.1336 should be > 0.5 [2]
 
-n           =      36
-r2          =    0.7904
-r02         =    0.7895
-rr02        =    0.7149
-(r2-r02)/r2 =    0.0012 should be < 0.1 [1]
-(r2-rr02)/r2=    0.0955 should be < 0.1 [1]
-k           =    1.0075 should be 0.85 <  k < 1.15 [1]
-kk          =    0.9909 should be 0.85 < kk < 1.15 [1]
-R*m2(test)  =    0.7663 should be > 0.5 [2]
+n           =      35
+r2          =    0.5949
+r02         =    0.5791
+rr02        =   -0.0062
+(r2-r02)/r2 =    0.0266 should be < 0.1 [1]
+(r2-rr02)/r2=    1.0105 should be < 0.1 [1]
+k           =    1.0020 should be 0.85 <  k < 1.15 [1]
+kk          =    0.9945 should be 0.85 < kk < 1.15 [1]
+R*m2(test)  =    0.5200 should be > 0.5 [2]
 
-Average Rm2 = 0.6698 should be larger 0.5 [3]
-Delta Rm2 = 0.1930 should be lower 0.2 [3]
+Average Rm2 = 0.3268 should be larger 0.5 [3]
+Delta Rm2 = 0.3864 should be lower 0.2 [3]
 $$$
         :  n :  R2   :  CCC  :  IIC  :  CII  :  Q2   : CCCP  :  Q2F1 :  Q2F2 :  Q2F3 : <Rm2> :  RMSE  :    MAE :  F     
-       A:  36: 0.2871: 0.4461: 0.4286: 0.7535: 0.2163:-0.0986:       :       :       :       :   0.896:   0.759:       14
-       P:  35: 0.2870: 0.3232: 0.5196: 0.7438: 0.2173: 0.1094:       :       :       :       :   0.978:   0.756:       13
-       C:  36: 0.7904: 0.8745: 0.8887: 0.8946: 0.7661: 0.7688: 0.7860: 0.7825: 0.9348: 0.6698:   0.280:   0.216:      128
+       A:  30: 0.3026: 0.4646: 0.5501: 0.7084: 0.2042:-0.0752:       :       :       :       :   0.716:   0.646:       12
+       P:  30: 0.4370: 0.3507: 0.5433: 0.7048: 0.3812:-0.2577:       :       :       :       :    1.17:    1.06:       22
+       C:  35: 0.5949: 0.7023: 0.7711: 0.8224: 0.5567: 0.5413: 0.6526: 0.5786: 0.8711: 0.3268:   0.400:   0.315:       48
 
 Active Training set (A) indicated by    +;
 Passive training set (P) indicated by -;
@@ -139,114 +139,102 @@ Calibration set (C) indicated by #
 B a l a n c e   o f   c o r r e l a t i o n s :
     Active training set - Passive training set - Calibration set
 
-DefectSMILES should be less than value of [ 2 x Average Defect SMILES ] =       7.9753
+DefectSMILES should be less than value of [ 2 x Average Defect SMILES ] =       9.8343
  AD = Applicability domain
 
- :SMILES                                                                :   DCW(2,30):        Expr:        Calc:   Expr-Calc:DefectSMILES:     AD      : ID 
-+:Nc1nc(N2CCc3c2cc(Br)cc3)ccn1                                          :     30.1502:      6.3700:      6.0340:      0.3360:      9.1422:     NO      : NIK002
-+:Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1                                      :     44.3166:      7.0500:      6.9467:      0.1033:      0.2928:     YES     : NIK009
-+:Nc1nc(N2CCc3c2cc(CO)cc3)c(Cl)cn1                                      :     44.3166:      7.3900:      6.9467:      0.4433:      0.2928:     YES     : NIK010
-+:Nc1nc(N2CCc3c2cc(C#CC)cc3)c(Cl)cn1                                    :     43.3734:      8.0000:      6.8860:      1.1140:      1.2517:     YES     : NIK015
-+:Nc1nc(N2CCc3c2cc(c2n[nH]cc2)cc3)c(Cl)cn1                              :     49.3128:      8.1900:      7.2686:      0.9214:      1.2630:     YES     : NIK017
-+:Nc1nc(N2CCc3c2cc(C#N)cc3CNCC)c(Cl)cn1                                 :     37.4008:      5.6800:      6.5012:     -0.8212:      0.3300:     YES     : NIK021
-+:Nc1nc(N2CCc3c2cc(C#N)cc3CNc2cn(C)nc2)c(Cl)cn1                         :     46.8247:      5.5800:      7.1083:     -1.5283:      3.3568:     YES     : NIK022
-+:Nc1nc(N2CCc3c2cc(C#N)cc3CNCc2cccnc2)c(Cl)cn1                          :     40.4013:      5.4000:      6.6945:     -1.2945:      1.3913:     YES     : NIK024
-+:Nc1nc(N2CCc3c2cc(C#N)cc3C(=O)O)c(Cl)cn1                               :     29.8985:      4.4700:      6.0178:     -1.5478:      2.4124:     YES     : NIK026
-+:Cc1cc(C(=O)NC2CCOCC2)ccc1Nc1ncc(Cl)c(N2CCc3c2cc(C#N)cc3CO)n1          :     36.7682:      5.2800:      6.4604:     -1.1804:      7.5531:     YES     : NIK030
-+:CC(O)(c1nccs1)C#Cc1ccc2nc(NC)cc(c3c[nH]nc3)c2c1                       :     39.8842:      7.5900:      6.6612:      0.9288:      1.3048:     YES     : NIK039
-+:CC(O)(c1nccs1)C#Cc1ccc2nc(N3CCN(C)CC3)cc(c3c[nH]nc3)c2c1              :     44.7319:      6.7600:      6.9735:     -0.2135:      0.4184:     YES     : NIK042
-+:CC(O)(c1nccs1)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                           :     39.5633:      7.6600:      6.6405:      1.0195:      0.2867:     YES     : NIK045
-+:OC1(C#Cc2ccc3nccc(c4c[nH]nc4)c3c2)CCCCC1                              :     21.9672:      5.2200:      5.5068:     -0.2868:      0.6575:     YES     : NIK047
-+:OC1(C#Cc2ccc3nccc(c4c[nH]nc4)c3c2)CCCC1                               :     21.4225:      6.2500:      5.4717:      0.7783:      0.6427:     YES     : NIK048
-+:CC(O)(c1nccs1)C#Cc1cccc(n2ccc3cnc(N)nc23)c1                           :     31.2783:      6.5200:      6.1067:      0.4133:      0.2889:     YES     : NIK050
-+:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1OC                         :     28.6870:      5.7600:      5.9397:     -0.1797:      3.2929:     YES     : NIK054
-+:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1OCCOC                      :     32.1267:      4.5900:      6.1614:     -1.5714:      3.3828:     YES     : NIK060
-+:CC(O)(c1nccs1)C#Cc1cccc(n2ccc3c(OC)nc(N)nc23)c1                       :     36.7824:      5.6000:      6.4613:     -0.8613:      1.3375:     YES     : NIK062
-+:CC(O)(c1nccnc1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                          :     37.1424:      7.5900:      6.4845:      1.1055:      1.2991:     YES     : NIK066
-+:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCNCC1                              :     22.8252:      5.6400:      5.5621:      0.0779:      0.7150:     YES     : NIK069
-+:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCC1                               :     25.9471:      6.6300:      5.7632:      0.8668:      0.6819:     YES     : NIK071
-+:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3ccc(N)nc23)c1)O                          :     33.0217:      5.6100:      6.2190:     -0.6090:      1.4220:     YES     : NIK075
-+:CC(O)(c1nccs1)C#Cc1cc(OC)cc(c2c[nH]c3cnc(N)nc23)c1                    :     37.9805:      7.0700:      6.5385:      0.5315:      0.3173:     YES     : NIK081
-+:OC(c1nccs1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                           :     31.1930:      5.2000:      6.1012:     -0.9012:      0.2623:     YES     : NIK087
-+:CC(O)(C1CCCCC1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                       :     27.4245:      5.6900:      5.8584:     -0.1684:      1.3923:     YES     : NIK088
-+:CC(O)(C)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                              :     26.6984:      6.1400:      5.8116:      0.3284:      0.2673:     YES     : NIK089
-+:OC1(C#Cc2cccc(c3c[nH]c4cnc(N)nc34)c2)CCCC1                            :     22.9408:      6.3200:      5.5695:      0.7505:      0.6138:     YES     : NIK091
-+:O=C1N(C)CCC1(C#Cc1ccc(F)c(c2c[nH]c3cnc(N)nc23)c1)O                    :     35.3421:      8.2300:      6.3685:      1.8615:      9.4234:     NO      : NIK092
-+:CC(O)(c1nccs1)C#Cc1ccc(N(C)C)c(Nc2c3c([nH]cc3)ncn2)c1                 :     45.9981:      7.6500:      7.0551:      0.5949:      1.3219:     YES     : NIK094
-+:CC(O)(c1nccs1)C#Cc1ccc(N2C[C@@H](C)NCC2)c(Nc2c3c([nH]cc3)ncn2)c1      :     47.9500:      6.6800:      7.1808:     -0.5008:      4.3798:     YES     : NIK099
-+:CC(O)(c1nccs1)C#Cc1ccc(N2CCC(N3CCOCC3)CC2)c(Nc2c3c([nH]cc3)ncn2)c1    :     54.3017:      7.8200:      7.5901:      0.2299:      1.4903:     YES     : NIK103
-+:CC(O)(c1nccs1)C#Cc1ccc(OC2CCN(C)CC2)c(Nc2c3c([nH]cc3)ncn2)c1          :     46.9333:      6.1500:      7.1153:     -0.9653:      1.4413:     YES     : NIK106
-+:CC(O)(C1CCCC1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1              :     40.1700:      5.6500:      6.6796:     -1.0296:      1.4733:     YES     : NIK109
-+:CC(O)(c1cccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1              :     43.7103:      7.3000:      6.9077:      0.3923:      0.3807:     YES     : NIK110
-+:CC(O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3ccsc3ncn2)c1                   :     48.2115:      8.0600:      7.1977:      0.8623:      2.4268:     YES     : NIK116
--:Nc1nc(N2CCc3c2cc(Br)cc3)c(C)cn1                                       :     34.4360:      5.3600:      6.3101:     -0.9501:      9.1714:     NO      : NIK004
--:Nc1nc(N2CCc3c2cc(Br)cc3)c(SC)cn1                                      :     35.5413:      4.6800:      6.3814:     -1.7014:     16.1577:     NO      : NIK007
--:Nc1nc(N2CCc3c2cc(C#N)cc3)c(Cl)cn1                                     :     39.8390:     10.0500:      6.6583:      3.3917:      0.2723:     YES     : NIK013
--:Nc1nc(N2CCc3c2cc(C#N)cc3CN)c(Cl)cn1                                   :     35.7138:      6.7100:      6.3925:      0.3175:      0.3056:     YES     : NIK019
--:Nc1nc(N2CCc3c2cc(C#N)cc3CNc2cccnc2)c(Cl)cn1                           :     42.3513:      6.0900:      6.8201:     -0.7301:      1.3346:     YES     : NIK023
--:Nc1nc(N2CCc3c2cc(C#N)cc3CO)c(Cl)cn1                                   :     33.3012:      7.0300:      6.2370:      0.7930:      2.2693:     YES     : NIK025
--:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CCOCC3)cc2)nc1           :     32.4559:      6.8100:      6.1826:      0.6274:     10.5433:     NO      : NIK031
--:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@H](O)CC3)cc2)nc1    :     38.3199:      6.7800:      6.5604:      0.2196:     13.5243:     NO      : NIK033
--:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CCNCC3)cc2)nc1           :     30.0680:      6.5300:      6.0287:      0.5013:     10.5625:     NO      : NIK034
--:Oc1nc2ccc(C#CC(c3nccs3)(O)C)cc2c(c2c[nH]nc2)c1                        :     48.6526:      7.4100:      7.2261:      0.1839:      8.3176:     NO      : NIK038
--:CC(O)(c1nccs1)C#Cc1ccc2nc(N(CCOC)C)cc(c3c[nH]nc3)c2c1                 :     49.9917:      8.2800:      7.3124:      0.9676:      1.3278:     YES     : NIK040
--:CC(O)(c1nccs1)/C=C/c1ccc2nccc(c3c[nH]nc3)c2c1                         :     34.5403:      5.6800:      6.3169:     -0.6369:     16.2752:     NO      : NIK049
--:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1F                          :     31.7903:      6.6900:      6.1397:      0.5503:      6.2683:     YES     : NIK051
--:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)c(F)cc1F                       :     34.3170:      6.1900:      6.3025:     -0.1125:     13.2734:     NO      : NIK053
--:CC(O)(c1nccs1)C#Cc1ccc(OC)c(n2ccc3cnc(N)nc23)c1                       :     35.4888:      6.6700:      6.3780:      0.2920:      0.3417:     YES     : NIK055
--:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1C                          :     31.1699:      4.9300:      6.0997:     -1.1697:      1.2897:     YES     : NIK056
--:N#Cc1cc(C#CC(c2nccs2)(O)C)cc(n2ccc3cnc(N)nc23)c1                      :     35.6834:      5.6900:      6.3905:     -0.7005:      5.3394:     YES     : NIK059
--:CC(O)(c1nccs1)C#Cc1cccc(n2cc(Cl)c3cnc(N)nc23)c1                       :     41.2242:      5.6900:      6.7475:     -1.0575:      1.3418:     YES     : NIK061
--:CC(O)(c1nccs1)C#Cc1ccc(n2ccc3cnc(N)nc23)cc1                           :     30.9678:      6.9200:      6.0867:      0.8333:      0.2829:     YES     : NIK063
--:CC(O)(c1nccs1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                           :     37.3495:      5.7900:      6.4979:     -0.7079:      0.2881:     YES     : NIK064
--:CC(O)(c1noc(C)c1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                        :     38.9149:      7.5800:      6.5987:      0.9813:      6.2835:     YES     : NIK065
--:O=C1N(C)CCCC1(C#Cc1nccc(n2ccc3cnc(N)nc23)c1)O                         :     34.0982:      5.2100:      6.2884:     -1.0784:      1.4421:     YES     : NIK068
--:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3c(C)nc(N)nc23)c1)O                       :     39.0462:      7.0700:      6.6072:      0.4628:      2.4505:     YES     : NIK076
--:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3c(CC)nc(N)nc23)c1)O                      :     41.1242:      6.7200:      6.7411:     -0.0211:      2.4497:     YES     : NIK077
--:CC(O)(c1nccs1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1F                       :     35.1603:      6.6600:      6.3568:      0.3032:      6.2589:     YES     : NIK078
--:CC(O)(c1nccs1)C#Cc1cc(F)cc(c2c[nH]c3cnc(N)nc23)c1                     :     36.6638:      4.9600:      6.4537:     -1.4937:      9.2551:     NO      : NIK079
--:CC(O)(c1noc(C)c1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                     :     35.9032:      5.6600:      6.4047:     -0.7447:      6.2689:     YES     : NIK084
--:CC(O)(c1nccs1)C#Cc1cccc(Nc2c3c([nH]cc3)ncn2)c1                        :     36.2310:      5.7900:      6.4258:     -0.6358:      0.2960:     YES     : NIK093
--:CC(O)(c1nccs1)C#Cc1ccc(N2CCNCC2)c(Nc2c3c([nH]cc3)ncn2)c1              :     45.2401:      8.0100:      7.0062:      1.0038:      0.3885:     YES     : NIK098
--:CC(O)(c1nccs1)C#Cc1ccc(N2C3CC(NC3)C2)c(Nc2c3c([nH]cc3)ncn2)c1         :     48.8975:      6.7000:      7.2419:     -0.5419:      4.4206:     YES     : NIK101
--:CC(O)(c1nccs1)C#Cc1ccc(OC2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1             :     44.6815:      6.9500:      6.9703:     -0.0203:      1.4091:     YES     : NIK105
--:OC1(C#Cc2ccc(N3CCOCC3)c(Nc3c4c([nH]cc4)ncn3)c2)CCCCC1                 :     30.6837:      6.1900:      6.0684:      0.1216:      4.6641:     YES     : NIK108
--:CC(O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2nc(N)ncc2)c1                     :     48.3229:      7.9400:      7.2049:      0.7351:      0.3458:     YES     : NIK114
--:CC(O)(c1nccs1)C#Cc1ccccc1N1C(Nc2c3c([nH]cc3)ncc2)COCC1                :     46.5519:      8.1800:      7.0908:      1.0892:      3.3773:     YES     : NIK115
--:C[C@](O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1           :     47.0957:      7.9200:      7.1258:      0.7942:      3.3652:     YES     : NIK117
-#:Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1                                      :     37.6584:      6.5200:      6.5178:      0.0022:      9.2102:     NO      : NIK001
-#:Nc1nc(N2CCc3c2cc(Br)cc3)c(F)cn1                                       :     32.2488:      6.6000:      6.1692:      0.4308:     16.1492:     NO      : NIK003
-#:Nc1nc(N2CCc3c2cc(Br)cc3)c(OC)cn1                                      :     32.0327:      5.7600:      6.1553:     -0.3953:      9.1910:     NO      : NIK005
-#:O=C(N1CCCC1)C(C)(O)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                      :     30.3886:      5.9400:      6.0494:     -0.1094:      3.4615:     YES     : NIK006
-#:Nc1nc(N2CCc3c2cc(O)cc3)c(Cl)cn1                                       :     42.3620:      7.1100:      6.8208:      0.2892:      0.2816:     YES     : NIK008
-#:Nc1nc(N2CCc3c2cc(CNC)cc3)c(Cl)cn1                                     :     41.2968:      7.2400:      6.7522:      0.4878:      3.2575:     YES     : NIK012
-#:Nc1nc(N2CCc3c2cc(C2CC2)cc3)c(Cl)cn1                                   :     46.6364:      7.6200:      7.0962:      0.5238:      2.2915:     YES     : NIK016
-#:Nc1nc(N2CCc3c2cc(C#N)cc3CNC)c(Cl)cn1                                  :     37.1119:      6.2200:      6.4825:     -0.2625:      1.3137:     YES     : NIK020
-#:Nc1nc(N2CCc3c2cc(C#N)cc3C(=O)ONC)c(Cl)cn1                             :     32.9372:      5.9600:      6.2136:     -0.2536:      6.4095:     YES     : NIK027
-#:O=C(NC1CCOCC1)c1ccc(Nc2ncc(Cl)c(N3CCc4c3cc(C#N)cc4CO)n2)c(OC)c1       :     28.1105:      6.1600:      5.9026:      0.2574:      9.7912:     NO      : NIK028
-#:Fc1cc(C(=O)NC2CCOCC2)ccc1Nc1ncc(Cl)c(N2CCc3c2cc(C#N)cc3CO)n1          :     35.5219:      6.0500:      6.3801:     -0.3301:     13.5438:     NO      : NIK029
-#:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@@H](O)CC3)cc2)nc1   :     38.0143:      6.6700:      6.5407:      0.1293:     13.5243:     NO      : NIK032
-#:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@@H](N)CC3)cc2)nc1   :     37.8139:      6.7400:      6.5278:      0.2122:     13.5200:     NO      : NIK035
-#:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@H](N)CC3)cc2)nc1    :     38.1195:      6.6100:      6.5475:      0.0625:     13.5200:     NO      : NIK036
-#:CC(O)(c1nccs1)C#Cc1ccc2nc(N(CCN(C)C)C)cc(c3c[nH]nc3)c2c1              :     46.5258:      6.8000:      7.0891:     -0.2891:      2.3610:     YES     : NIK041
-#:CC(O)(C)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                                 :     31.5503:      5.7600:      6.1242:     -0.3642:      0.2470:     YES     : NIK043
-#:CC(O)(c1cccs1)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                           :     35.2720:      6.2800:      6.3640:     -0.0840:      0.2647:     YES     : NIK044
-#:CC(O)(c1nccs1)C#Cc1ccc(F)c(n2ccc3cnc(N)nc23)c1                        :     34.1721:      6.6700:      6.2931:      0.3769:      9.2795:     NO      : NIK052
-#:CC(O)(c1nccs1)C#Cc1ccc(C)c(n2ccc3cnc(N)nc23)c1                        :     35.4773:      6.4700:      6.3772:      0.0928:      0.3162:     YES     : NIK057
-#:N#Cc1ccc(n2ccc3cnc(N)nc23)cc1C#CC(c1nccs1)(O)C                        :     29.7074:      6.6600:      6.0055:      0.6545:      4.3151:     YES     : NIK058
-#:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3cnc(N)nc23)c1)O                          :     33.5535:      6.1300:      6.2533:     -0.1233:      1.4273:     YES     : NIK067
-#:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCCC1                              :     26.4918:      5.8000:      5.7983:      0.0017:      0.6967:     YES     : NIK072
-#:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCCCC1                             :     27.0365:      6.1300:      5.8334:      0.2966:      0.7115:     YES     : NIK073
-#:CC(O)(c1nccs1)C#Cc1ncc(F)c(n2ccc3cnc(N)nc23)c1                        :     40.2432:      7.0600:      6.6843:      0.3757:      9.2787:     NO      : NIK074
-#:CC(O)(c1nccs1)C#Cc1ccc(F)c(c2c[nH]c3cnc(N)nc23)c1                     :     37.2315:      6.5000:      6.4903:      0.0097:      9.2640:     NO      : NIK080
-#:CC(O)(c1nccs1)C#Cc1ccc(OC)c(c2c[nH]c3cnc(N)nc23)c1                    :     38.5482:      6.5400:      6.5751:     -0.0351:      0.3262:     YES     : NIK082
-#:CC(O)(c1nccs1)C#Cc1cc(Cl)cc(c2c[nH]c3cnc(N)nc23)c1                    :     43.7798:      6.9200:      6.9122:      0.0078:      1.3198:     YES     : NIK083
-#:CC(O)(c1nccnc1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                       :     36.2842:      6.5400:      6.4292:      0.1108:      1.2951:     YES     : NIK085
-#:CC(O)(c1nc(OC)ccc1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                   :     35.0448:      6.3300:      6.3494:     -0.0194:      0.2962:     YES     : NIK086
-#:CC(O)(c1nccs1)C#Cc1ccc(N(CCOC)C)c(Nc2c3c([nH]cc3)ncn2)c1              :     50.0306:      7.1400:      7.3149:     -0.1749:      1.3596:     YES     : NIK095
-#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(CC)CC2)c(Nc2c3c([nH]cc3)ncn2)c1          :     51.9578:      7.4600:      7.4391:      0.0209:      0.4007:     YES     : NIK102
-#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(C)CCC2)c(Nc2c3c([nH]cc3)ncn2)c1          :     50.4244:      7.2200:      7.3403:     -0.1203:      0.4162:     YES     : NIK104
-#:OC1(C#Cc2ccc(N3CCOCC3)c(Nc3c4c([nH]cc4)ncn3)c2)CCCC1                  :     30.1390:      5.5700:      6.0333:     -0.4633:      4.6493:     YES     : NIK107
-#:CC(=O)N1CCN(c2ccc(C#CC(c3nccs3)(O)C)cc2Nc2c3c([nH]cc3)ncn2)CC1        :     54.6627:      7.7500:      7.6133:      0.1367:      9.5632:     NO      : NIK111
-#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(S(=O)(=O)CC)CC2)c(Nc2c3c([nH]cc3)ncn2)c1~:     57.8535:      8.0900:      7.8189:      0.2711:     10.6934:     NO      : NIK112
-#:C[C@@](O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1          :     47.1579:      7.1300:      7.1298:      0.0002:      3.3652:     YES     : NIK118
+ :SMILES                                                                   :   DCW(2,30):        Expr:        Calc:   Expr-Calc:DefectSMILES:     AD      : ID 
++:Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1                                         :     45.7284:      6.5200:      6.5916:     -0.0716:      2.5823:     YES     : NIK001
++:Nc1nc(N2CCc3c2cc(Br)cc3)ccn1                                             :     34.0193:      6.3700:      5.9213:      0.4487:      2.4593:     YES     : NIK002
++:Nc1nc(N2CCc3c2cc(Br)cc3)c(C)cn1                                          :     35.7598:      5.3600:      6.0209:     -0.6609:      2.5043:     YES     : NIK004
++:Nc1nc(N2CCc3c2cc(CO)cc3)c(Cl)cn1                                         :     46.8341:      7.3900:      6.6549:      0.7351:      1.4574:     YES     : NIK010
++:Nc1nc(N2CCc3c2cc(CNC)cc3)c(Cl)cn1                                        :     46.6376:      7.2400:      6.6437:      0.5963:      2.4479:     YES     : NIK012
++:Nc1nc(N2CCc3c2cc(c2ccncc2)cc3)c(Cl)cn1                                   :     58.6785:      8.0500:      7.3330:      0.7170:      0.4478:     YES     : NIK018
++:Nc1nc(N2CCc3c2cc(C#N)cc3CN)c(Cl)cn1                                      :     38.5678:      6.7100:      6.1817:      0.5283:      0.4752:     YES     : NIK019
++:Nc1nc(N2CCc3c2cc(C#N)cc3CNc2cn(C)nc2)c(Cl)cn1                            :     45.0359:      5.5800:      6.5520:     -0.9720:      1.6048:     YES     : NIK022
++:Nc1nc(N2CCc3c2cc(C#N)cc3CO)c(Cl)cn1                                      :     35.2226:      7.0300:      5.9902:      1.0398:      1.4713:     YES     : NIK025
++:Fc1cc(C(=O)NC2CCOCC2)ccc1Nc1ncc(Cl)c(N2CCc3c2cc(C#N)cc3CO)n1             :     50.1044:      6.0500:      6.8421:     -0.7921:     15.8259:     NO      : NIK029
++:CC(O)(C)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                                    :     34.7962:      5.7600:      5.9657:     -0.2057:      1.3324:     YES     : NIK043
++:OC1(C#Cc2ccc3nccc(c4c[nH]nc4)c3c2)CCCCC1                                 :     30.9575:      5.2200:      5.7460:     -0.5260:      2.7921:     YES     : NIK047
++:OC1(C#Cc2ccc3nccc(c4c[nH]nc4)c3c2)CCCC1                                  :     30.7428:      6.2500:      5.7337:      0.5163:      2.7852:     YES     : NIK048
++:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1F                             :     40.4759:      6.6900:      6.2909:      0.3991:      2.4165:     YES     : NIK051
++:CC(O)(c1nccs1)C#Cc1cccc(n2cc(Cl)c3cnc(N)nc23)c1                          :     48.6023:      5.6900:      6.7561:     -1.0661:      1.5276:     YES     : NIK061
++:CC(O)(c1nccs1)C#Cc1cccc(n2ccc3c(OC)nc(N)nc23)c1                          :     44.0939:      5.6000:      6.4980:     -0.8980:      0.5272:     YES     : NIK062
++:CC(O)(c1nccs1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                              :     46.6198:      5.7900:      6.6426:     -0.8526:      0.3992:     YES     : NIK064
++:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3cnc(N)nc23)c1)O                             :     46.0173:      6.1300:      6.6082:     -0.4782:      8.4738:     YES     : NIK067
++:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCNCC1                                 :     38.0601:      5.6400:      6.1526:     -0.5126:      0.9761:     YES     : NIK069
++:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCC1                                  :     38.3626:      6.6300:      6.1699:      0.4601:      0.8882:     YES     : NIK071
++:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCCC1                                 :     38.5773:      5.8000:      6.1822:     -0.3822:      0.8951:     YES     : NIK072
++:CC(O)(c1nccs1)C#Cc1ccc(F)c(c2c[nH]c3cnc(N)nc23)c1                        :     47.7766:      7.0700:      6.7089:      0.3611:      5.4132:     YES     : NIK080
++:OC1(C#Cc2cccc(c3c[nH]c4cnc(N)nc34)c2)CCCC1                               :     36.4579:      6.3200:      6.0609:      0.2591:      0.7725:     YES     : NIK091
++:CC(O)(c1nccs1)C#Cc1ccc(N(C)C)c(Nc2c3c([nH]cc3)ncn2)c1                    :     46.8785:      7.6500:      6.6575:      0.9925:      1.4822:     YES     : NIK094
++:CC(O)(c1nccs1)C#Cc1ccc(N2CCNCC2)c(Nc2c3c([nH]cc3)ncn2)c1                 :     55.2693:      8.0100:      7.1378:      0.8722:      0.6150:     YES     : NIK098
++:CC(O)(c1nccs1)C#Cc1ccc(N2C[C@@H](C)NCC2)c(Nc2c3c([nH]cc3)ncn2)c1         :     55.0603:      6.6800:      7.1259:     -0.4459:      3.6374:     YES     : NIK099
++:CC(O)(c1nccs1)C#Cc1ccc(N2C3CC(NC3)C2)c(Nc2c3c([nH]cc3)ncn2)c1            :     58.6830:      6.7000:      7.3333:     -0.6333:      5.6209:     YES     : NIK101
++:CC(O)(C1CCCC1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1                 :     50.2154:      5.6500:      6.8485:     -1.1985:      2.6683:     YES     : NIK109
++:CC(O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2nc(N)ncc2)c1                        :     50.4817:      7.9400:      6.8637:      1.0763:      0.5993:     YES     : NIK114
++:CC(O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3ccsc3ncn2)c1                      :     59.2588:      8.0600:      7.3662:      0.6938:      2.7237:     YES     : NIK116
+-:Nc1nc(N2CCc3c2cc(Br)cc3)c(SC)cn1                                         :     36.7649:      4.6800:      6.0785:     -1.3985:      9.4636:     YES     : NIK007
+-:Nc1nc(N2CCc3c2cc(C#CC)cc3)c(Cl)cn1                                       :     44.4626:      8.0000:      6.5192:      1.4808:      1.4159:     YES     : NIK015
+-:Nc1nc(N2CCc3c2cc(c2n[nH]cc2)cc3)c(Cl)cn1                                 :     57.2608:      8.1900:      7.2518:      0.9382:      0.4558:     YES     : NIK017
+-:Nc1nc(N2CCc3c2cc(C#N)cc3CNc2cccnc2)c(Cl)cn1                              :     50.6188:      6.0900:      6.8716:     -0.7816:      1.5029:     YES     : NIK023
+-:Nc1nc(N2CCc3c2cc(C#N)cc3CNCc2cccnc2)c(Cl)cn1                             :     50.6586:      5.4000:      6.8739:     -1.4739:      1.5606:     YES     : NIK024
+-:Nc1nc(N2CCc3c2cc(C#N)cc3C(=O)O)c(Cl)cn1                                  :     35.4435:      4.4700:      6.0028:     -1.5328:      7.5246:     YES     : NIK026
+-:O=C(NC1CCOCC1)c1ccc(Nc2ncc(Cl)c(N3CCc4c3cc(C#N)cc4CO)n2)c(OC)c1          :     35.2045:      5.1600:      5.9891:     -0.8291:     18.0143:     NO      : NIK028
+-:Cc1cc(C(=O)NC2CCOCC2)ccc1Nc1ncc(Cl)c(N2CCc3c2cc(C#N)cc3CO)n1             :     49.6500:      5.2800:      6.8161:     -1.5361:     12.8374:     NO      : NIK030
+-:OCc1cc(C#N)cc2c1CCC2c1ccnc(Nc2cccc(C(NC3CCOCC3)C)c2)n1                   :     43.8534:      5.9400:      6.4843:     -0.5443:     13.5698:     NO      : NIK037
+-:CC(O)(c1nccs1)C#Cc1ccc2nc(NC)cc(c3c[nH]nc3)c2c1                          :     46.4059:      7.5900:      6.6304:      0.9596:      2.3878:     YES     : NIK039
+-:CC(O)(c1nccs1)C#Cc1ccc2nc(N(CCOC)C)cc(c3c[nH]nc3)c2c1                    :     55.5471:      8.2800:      7.1537:      1.1263:      2.5418:     YES     : NIK040
+-:CC(O)(c1cccs1)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                              :     42.5351:      6.2800:      6.4088:     -0.1288:      1.3778:     YES     : NIK044
+-:CC(O)(c1nccs1)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                              :     44.5191:      7.6600:      6.5224:      1.1376:      1.3709:     YES     : NIK045
+-:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1OC                            :     42.9242:      5.7600:      6.4311:     -0.6711:      3.4259:     YES     : NIK054
+-:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1C                             :     41.7147:      4.9300:      6.3618:     -1.4318:      1.4127:     YES     : NIK056
+-:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)ccc1OCCOC                         :     42.0377:      4.5900:      6.3803:     -1.7903:      4.5591:     YES     : NIK060
+-:CC(O)(c1noc(C)c1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                           :     45.2508:      7.5800:      6.5643:      1.0157:      7.4100:     YES     : NIK065
+-:O=C1N(C)CCCC1(C#Cc1nccc(n2ccc3cnc(N)nc23)c1)O                            :     46.2320:      5.2100:      6.6204:     -1.4104:      8.4807:     YES     : NIK068
+-:CC(O)(c1nccs1)C#Cc1ncc(F)c(n2ccc3cnc(N)nc23)c1                           :     47.9619:      5.6400:      6.7195:     -1.0795:      5.4143:     YES     : NIK074
+-:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3ccc(N)nc23)c1)O                             :     43.0503:      5.6100:      6.4383:     -0.8283:      8.4663:     YES     : NIK075
+-:CC(O)(c1nccs1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1F                          :     45.6000:      4.9600:      6.5843:     -1.6243:      2.4102:     YES     : NIK078
+-:CC(O)(c1nc(OC)ccc1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                      :     48.8747:      5.0000:      6.7717:     -1.7717:      1.4574:     YES     : NIK086
+-:OC(c1nccs1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                              :     49.5635:      5.2000:      6.8112:     -1.6112:      0.3788:     YES     : NIK087
+-:CC(O)(C1CCCCC1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                          :     40.9318:      5.6900:      6.3170:     -0.6270:      2.4286:     YES     : NIK088
+-:O=C1N(C)CCC1(C#Cc1ccc(F)c(c2c[nH]c3cnc(N)nc23)c1)O                       :     55.4846:      8.2300:      7.1502:      1.0798:     13.5015:     NO      : NIK092
+-:CC(O)(c1nccs1)C#Cc1ccc(N2CCC(N3CCOCC3)CC2)c(Nc2c3c([nH]cc3)ncn2)c1       :     63.2709:      7.8200:      7.5959:      0.2241:      7.7122:     YES     : NIK103
+-:CC(O)(c1nccs1)C#Cc1ccc(OC2CCN(C)CC2)c(Nc2c3c([nH]cc3)ncn2)c1             :     53.7438:      6.1500:      7.0505:     -0.9005:      2.6400:     YES     : NIK106
+-:OC1(C#Cc2ccc(N3CCOCC3)c(Nc3c4c([nH]cc4)ncn3)c2)CCCC1                     :     37.1193:      5.5700:      6.0987:     -0.5287:     12.8005:     NO      : NIK107
+-:CC(O)(c1nccs1)C#Cc1ccccc1N1C(Nc2c3c([nH]cc3)ncc2)COCC1                   :     62.2539:      8.1800:      7.5377:      0.6423:      4.6077:     YES     : NIK115
+-:C[C@](O)(c1nccs1)C#Cc1ccc(N2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1              :     57.7183:      7.9200:      7.2780:      0.6420:      3.6436:     YES     : NIK117
+#:Nc1nc(N2CCc3c2cc(Br)cc3)c(F)cn1                                          :     42.4174:      6.6000:      6.4021:      0.1979:      7.4724:     YES     : NIK003
+#:O=C(N1CCCC1)C(C)(O)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                         :     43.1022:      5.9400:      6.4413:     -0.5013:      7.5582:     YES     : NIK006
+#:Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1                                         :     46.8341:      7.0500:      6.6549:      0.3951:      1.4574:     YES     : NIK009
+#:Nc1nc(N2CCc3c2cc(C2CC2)cc3)c(Cl)cn1                                      :     51.9010:      7.6200:      6.9450:      0.6750:      2.4995:     YES     : NIK016
+#:Nc1nc(N2CCc3c2cc(C#N)cc3CNC)c(Cl)cn1                                     :     39.2714:      6.2200:      6.2220:     -0.0020:      1.4808:     YES     : NIK020
+#:Nc1nc(N2CCc3c2cc(C#N)cc3C(=O)ONC)c(Cl)cn1                                :     38.3791:      5.9600:      6.1709:     -0.2109:     11.5109:     NO      : NIK027
+#:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@@H](O)CC3)cc2)nc1      :     43.0801:      6.6700:      6.4400:      0.2300:     19.6409:     NO      : NIK032
+#:Clc1c(C2CCc3c2cc(C#N)cc3CO)nc(Nc2ccc(C(=O)NC3CC[C@@H](N)CC3)cc2)nc1      :     47.0528:      6.7400:      6.6674:      0.0726:     19.6225:     NO      : NIK035
+#:Oc1nc2ccc(C#CC(c3nccs3)(O)C)cc2c(c2c[nH]nc2)c1                           :     50.7303:      7.4100:      6.8780:      0.5320:      8.4783:     YES     : NIK038
+#:CC(O)(c1nccs1)C#Cc1ccc2nc(N3CCN(C)CC3)cc(c3c[nH]nc3)c2c1                 :     53.8928:      6.7600:      7.0590:     -0.2990:      7.4947:     YES     : NIK042
+#:CC(O)(c1ncccc1)C#Cc1ccc2nccc(c3c[nH]nc3)c2c1                             :     45.8209:      6.2300:      6.5969:     -0.3669:      2.3490:     YES     : NIK046
+#:CC(O)(c1nccs1)/C=C/c1ccc2nccc(c3c[nH]nc3)c2c1                            :     41.5014:      5.6800:      6.3496:     -0.6696:     19.3373:     NO      : NIK049
+#:CC(O)(c1nccs1)C#Cc1cc(n2ccc3cnc(N)nc23)c(F)cc1F                          :     44.2643:      6.1900:      6.5078:     -0.3178:      7.4258:     YES     : NIK053
+#:N#Cc1ccc(n2ccc3cnc(N)nc23)cc1C#CC(c1nccs1)(O)C                           :     39.5772:      6.6600:      6.2395:      0.4205:      4.4466:     YES     : NIK058
+#:N#Cc1cc(C#CC(c2nccs2)(O)C)cc(n2ccc3cnc(N)nc23)c1                         :     40.1005:      5.6900:      6.2694:     -0.5794:      5.4760:     YES     : NIK059
+#:CC(O)(c1nccs1)C#Cc1ccc(n2ccc3cnc(N)nc23)cc1                              :     41.3104:      6.9200:      6.3387:      0.5813:      0.4044:     YES     : NIK063
+#:CC(O)(c1nccnc1)C#Cc1nccc(n2ccc3cnc(N)nc23)c1                             :     48.6894:      7.5900:      6.7611:      0.8289:      3.3650:     YES     : NIK066
+#:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCC1                                   :     38.1479:      6.4100:      6.1576:      0.2524:      0.8813:     YES     : NIK070
+#:OC1(C#Cc2nccc(n3ccc4cnc(N)nc34)c2)CCCCCC1                                :     38.7921:      6.1300:      6.1945:     -0.0645:      0.9020:     YES     : NIK073
+#:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3c(C)nc(N)nc23)c1)O                          :     44.3338:      7.0700:      6.5118:      0.5582:      8.5409:     YES     : NIK076
+#:O=C1N(C)CCC1(C#Cc1nccc(n2ccc3c(CC)nc(N)nc23)c1)O                         :     45.2311:      6.7200:      6.5631:      0.1569:      8.5365:     YES     : NIK077
+#:CC(O)(c1nccs1)C#Cc1cc(F)cc(c2c[nH]c3cnc(N)nc23)c1                        :     44.6638:      6.5000:      6.5307:     -0.0307:      5.4014:     YES     : NIK079
+#:Nc1ncc2c(n1)c(c1cccc(c1)C#CC(c1nccs1)(O)C)c([nH]2)C                      :     41.3776:      5.6600:      6.3425:     -0.6825:      7.4329:     YES     : NIK083
+#:CC(O)(c1noc(C)c1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                        :     45.0654:      6.5400:      6.5537:     -0.0137:      7.4090:     YES     : NIK084
+#:CC(O)(c1nccnc1)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                          :     51.0131:      6.3300:      6.8942:     -0.5642:      3.3767:     YES     : NIK085
+#:CC(O)(C)C#Cc1cccc(c2c[nH]c3cnc(N)nc23)c1                                 :     37.8514:      6.1400:      6.1407:     -0.0007:      0.3786:     YES     : NIK089
+#:CC(O)(c1nccs1)C#Cc1cccc(Nc2c3c([nH]cc3)ncn2)c1                           :     42.0816:      5.7900:      6.3828:     -0.5928:      0.4061:     YES     : NIK093
+#:CC(O)(c1nccs1)C#Cc1ccc(N(CCOC)C)c(Nc2c3c([nH]cc3)ncn2)c1                 :     53.1108:      7.1400:      7.0143:      0.1257:      1.5980:     YES     : NIK095
+#:CC(O)(c1nccs1)C#Cc1ccc(N(CCN(C)C)C)c(Nc2c3c([nH]cc3)ncn2)c1              :     47.1723:      6.3200:      6.6743:     -0.3543:      2.5878:     YES     : NIK096
+#:CC(O)(c1nccs1)C#Cc1ccc(N2C[C@H](C)NCC2)c(Nc2c3c([nH]cc3)ncn2)c1          :     55.3197:      7.1600:      7.1407:      0.0193:      3.6374:     YES     : NIK100
+#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(CC)CC2)c(Nc2c3c([nH]cc3)ncn2)c1             :     56.8734:      7.4600:      7.2297:      0.2303:      0.6149:     YES     : NIK102
+#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(C)CCC2)c(Nc2c3c([nH]cc3)ncn2)c1             :     56.1908:      7.2200:      7.1906:      0.0294:      0.6261:     YES     : NIK104
+#:CC(O)(c1nccs1)C#Cc1ccc(OC2CCOCC2)c(Nc2c3c([nH]cc3)ncn2)c1                :     53.7005:      6.9500:      7.0480:     -0.0980:      2.6654:     YES     : NIK105
+#:CC(=O)N1CCN(c2ccc(C#CC(c3nccs3)(O)C)cc2Nc2c3c([nH]cc3)ncn2)CC1           :     61.0035:      7.7500:      7.4661:      0.2839:     15.7112:     NO      : NIK111
+#:CC(O)(c1nccs1)C#Cc1ccc(N2CCN(S(=O)(=O)C3CC3)CC2)c(Nc2c3c([nH]cc3)ncn2)c1~:     65.3508:      7.7900:      7.7150:      0.0750:     23.8099:     NO      : NIK113

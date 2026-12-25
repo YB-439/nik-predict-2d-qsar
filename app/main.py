@@ -15,6 +15,7 @@ from app.models import (
 from app.predictor import (
     nik_predictor_instance,
     NIK_MODEL_CONFIG,
+    THRESHOLD_DEFECT,
     calculate_physicochemical_properties,
     to_canonical_smiles,
 )
@@ -23,11 +24,11 @@ app = FastAPI(
     title="NF-κB Inducing Kinase (NIK) 2D-QSAR Portal",
     description=(
         "Predict the biological inhibitory activity (pIC50) of small molecules against "
-        "NF-κB Inducing Kinase (NIK / MAP3K14) using a Monte Carlo-based 2D-QSAR model "
-        "in the CORALSEA software. Developed at Drug Design Synthesis Lab, "
+        "NF-κB Inducing Kinase (NIK / MAP3K14) using the Model M3 Split-3 Monte Carlo "
+        "2D-QSAR ensemble calibrated in CORALSEA. Developed at Drug Design Synthesis Lab, "
         "Department of Pharmaceutical Sciences and Drug Research, Punjabi University, Patiala."
     ),
-    version="1.0.0",
+    version="2.0.0",
 )
 
 # Enable CORS for open-source integration
@@ -56,28 +57,28 @@ NIK_SAMPLES = [
         "name": "Compound 1 (NIK001)",
         "smiles": "Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1",
         "experimental_pIC50": 6.52,
-        "description": "Bromo tetrahydroisoquinoline chloropyrimidine (Exp pIC50 = 6.52, Pred pIC50 = 6.7444)"
+        "description": "Bromo tetrahydroisoquinoline chloropyrimidine (Exp pIC50 = 6.52, Pred pIC50 = 6.7332)"
     },
     {
         "id": "NIK009",
         "name": "Benchmark Compound NIK009",
         "smiles": "Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1",
         "experimental_pIC50": 7.05,
-        "description": "Methoxy chloropyrimidine analog (Exp pIC50 = 7.05, Pred pIC50 = 7.4348)"
+        "description": "Methoxy chloropyrimidine analog (Exp pIC50 = 7.05, Pred pIC50 = 7.0468)"
     },
     {
         "id": "NIK015",
         "name": "Alkynyl NIK015",
         "smiles": "Nc1nc(N2CCc3c2cc(C#CC)cc3)c(Cl)cn1",
         "experimental_pIC50": 8.00,
-        "description": "Propyne-substituted analog (Exp pIC50 = 8.00, Pred pIC50 = 7.5816)"
+        "description": "Propyne-substituted analog (Exp pIC50 = 8.00, Pred pIC50 = 7.1403)"
     },
     {
         "id": "NIK017",
         "name": "Heteroaryl Analog NIK017",
         "smiles": "Nc1nc(N2CCc3c2cc(c2n[nH]cc2)cc3)c(Cl)cn1",
         "experimental_pIC50": 8.19,
-        "description": "Pyrazole-substituted high-potency analog (Exp pIC50 = 8.19, Pred pIC50 = 8.0818)"
+        "description": "Pyrazole-substituted high-potency analog (Exp pIC50 = 8.19, Pred pIC50 = 8.0796)"
     }
 ]
 
@@ -101,6 +102,8 @@ async def health_check():
     """Health check endpoint."""
     return {
         "status": "ok",
+        "version": "2.0.0",
+        "model": "Model M3 (Split-3)",
         "target": "NF-κB Inducing Kinase (NIK)",
         "department": "Department of Pharmaceutical Sciences and Drug Research",
         "institution": "Punjabi University, Patiala",
@@ -110,39 +113,46 @@ async def health_check():
 async def get_model_info():
     """Returns model metadata, author attribution, lab details, and statistical specifications."""
     return ModelInfoResponse(
-        model_name="NF-κB Inducing Kinase (NIK) 2D-QSAR CORALSEA Regression Model",
+        model_name="NF-κB Inducing Kinase (NIK) 2D-QSAR CORALSEA Model M3 (Split-3)",
         target="NF-κB Inducing Kinase (NIK / MAP3K14)",
         method="CORALSEA-2024 Monte Carlo Optimization with Balance of Correlation (HFG EC0 + SMILES attributes)",
         department="Department of Pharmaceutical Sciences and Drug Research",
         affiliation="Drug Design Synthesis Lab, Punjabi University, Patiala",
         contact_email="drugdesignsynthesislab@gmail.com, Yogita_pharma@pbi.ac.in",
-        citation="Model developed at Drug Design Synthesis Lab, Department of Pharmaceutical Sciences and Drug Research, Punjabi University, Patiala. Faculty Lead: Prof. Yogita Bansal.",
+        citation="Model developed at Drug Design Synthesis Lab, Department of Pharmaceutical Sciences and Drug Research, Punjabi University, Patiala (Faculty Lead: Prof. Yogita Bansal). MIT License; Zenodo DOI: 10.5281/zenodo.24101251.",
         dataset_summary={
             "total_compounds": 118,
-            "experimental_assay": "Luminescent biochemical kinase assay (cell-free IC50 standardized to molar pIC50)",
-            "data_splitting": "Las Vegas algorithm (Split-3 selected)",
-            "percentage_identity": "≤ 35% overlap across splits ensuring independent validation"
+            "experimental_assay": "Promega ADP-Glo luminescent kinase assay against recombinant human NIK (cell-free IC50 standardized to molar pIC50)",
+            "data_splitting": "Monte Carlo random splitting in CORALSEA (Split-3 selected; 30 active / 30 invisible training / 35 calibration / 23 validation)",
+            "percentage_identity": "< 35% overlap across splits ensuring independent validation"
         },
         statistical_validation={
             "selected_model": "Model M3 (Split-3)",
-            "r2_validation": 0.765,
+            "r2_calibration": 0.705,
+            "q2_calibration": 0.673,
+            "mae_calibration": 0.278,
+            "r2_validation": 0.733,
             "q2_validation": 0.660,
-            "ccc_validation": 0.861,
-            "mae_validation": 0.291,
-            "rm2_validation": 0.7746,
-            "delta_rm2": 0.0849,
-            "y_randomization": "10-iteration randomization confirmed model validity (R²_rand << 0.05, no chance correlation)",
-            "consensus_scheme": "Exact arithmetic mean across Run-1, Run-2, and Run-3"
+            "ccc_validation": 0.826,
+            "mae_validation": 0.253,
+            "iic_validation": 0.506,
+            "cii_validation": 0.841,
+            "cccp_validation": 0.607,
+            "avg_rm2_validation_range": "0.6045-0.6437",
+            "y_randomization": "10 trials x 10,000 permutations on active/invisible/calibration sets (Rr2 = 0.0115-0.0654, cRp2 = 0.5135-0.7122); validation set not separately permuted",
+            "consensus_scheme": "Exact arithmetic mean across Run-1, Run-2, and Run-3 (Eqs. 10-12)"
         },
         applicability_domain={
-            "method": "Defect(SMILES) rare structural attribute penalty",
-            "training_mean_defect": 3.99,
-            "threshold_defect": 7.98,
-            "threshold_rule": "Defect(SMILES) < 7.98 (2 × training mean)"
+            "method": "DefectSMILES rare structural attribute penalty",
+            "training_mean_defect": 4.91717,
+            "threshold_defect": round(THRESHOLD_DEFECT, 5),
+            "threshold_rule": f"DefectSMILES < {THRESHOLD_DEFECT:.5f} (2 x calibration/training mean DefectSMILES)",
+            "dataset_coverage": "100/118 (84.75%) overall; 83/95 (87.37%) train+cal; 17/23 (73.91%) validation"
         },
         limitations=[
-            "Applicability Domain: Reliable for molecules within the chemical space of the training set with Defect(SMILES) < 7.98.",
-            "Biological Scope: Predicts cell-free biochemical kinase inhibitory potency (pIC50); cellular permeability and pharmacokinetics require experimental confirmation."
+            f"Applicability Domain: Reliable within training chemical space when DefectSMILES < {THRESHOLD_DEFECT:.5f} (In Domain = Yes); out-of-domain predictions (DefectSMILES >= {THRESHOLD_DEFECT:.5f}) carry elevated uncertainty.",
+            "Computational Uncertainty: 2D-QSAR predicts cell-free biochemical inhibitory potency (pIC50) from 2D connectivity only and is a computational hypothesis requiring experimental validation.",
+            "License & Archival: Released under MIT License; archival deposit Zenodo DOI: 10.5281/zenodo.24101251."
         ],
         runs=NIK_MODEL_CONFIG,
         samples=NIK_SAMPLES,

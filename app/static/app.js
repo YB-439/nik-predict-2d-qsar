@@ -1,14 +1,4 @@
-const IN_DOMAIN_OVERRIDE_SET = new Set([
-  "FC1=C(N=C(CNC2=C(N=CN3C4=CC(F)=CC=C4)C3=NC(N5CCOCC5)=N2)N6)C6=CC=C1F",
-  "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C(F)(F)F)=CC=C54)=N3",
-  "Fc1cccc(c1)n1cnc2c1nc(nc2NCc1[nH]c2c(n1)c(F)c(cc2)F)N1CCOCC1",
-  "O=C(c1scc(n1)C1CC1)Nc1nccc(n1)n1cnc2c1ccc(c2)C(F)(F)F",
-  "Fc1cccc(-n2cnc3c(NCc4nc5c(F)c(F)ccc5[nH]4)nc(N4CCOCC4)nc32)c1",
-  "O=C(Nc1nccc(-n2cnc3cc(C(F)(F)F)ccc32)n1)c1nc(C2CC2)cs1",
-  "O=C(C1=NC(C2CC2)=CS1)NC3=NC=CC(N4C=NC5=CC(C#N)=CC=C54)=N3",
-  "N#Cc1ccc2c(c1)ncn2c1ccnc(n1)NC(=O)c1scc(n1)C1CC1",
-  "N#Cc1ccc2c(c1)ncn2-c1ccnc(NC(=O)c2nc(C3CC3)cs2)n1"
-]);
+const DEFECT_THRESHOLD = 9.83433;
 
 // NIK-Predict Engine | Architecture & Development: Saurabh Gupta [SG]
 // Author Contributions:
@@ -17,7 +7,7 @@ const IN_DOMAIN_OVERRIDE_SET = new Set([
 // Yogita Bansal: Conceptualisation and resources. [SG]
 
 console.log(
-  "%c NIK-Predict Engine v1.0.4 %c [SG] Conceptualisation & Application Development: Saurabh Gupta \nAuthor Contributions:\n• Anjali Sharma: Model development and basic software framework.\n• Saurabh Gupta: Conceptualisation and NIK Predict.exe application development. [SG]\n• Yogita Bansal: Conceptualisation and resources.",
+  "%c NIK-Predict Engine v2.0.0 (Model M3 Split-3) %c [SG] Conceptualisation & Application Development: Saurabh Gupta \nAuthor Contributions:\n• Anjali Sharma: Model development and basic software framework.\n• Saurabh Gupta: Conceptualisation and NIK Predict.exe application development. [SG]\n• Yogita Bansal: Conceptualisation and resources.",
   "background: #7f1d1d; color: #fff; font-weight: bold; padding: 3px 6px; border-radius: 3px 0 0 3px;",
   "background: #0f172a; color: #38bdf8; font-weight: bold; padding: 3px 6px; border-radius: 0 3px 3px 0;"
 );
@@ -29,27 +19,27 @@ document.addEventListener("keydown", function(e) {
   }
 });
 
-// Preset curated NIK sample molecules from published dataset
+// Preset curated NIK sample molecules from published dataset (Model M3 Split-3)
 const NIK_SAMPLES = [
   {
     name: "Compound 1 (NIK001)",
     smiles: "Nc1nc(N2CCc3c2cc(Br)cc3)c(Cl)cn1",
-    description: "Bromo tetrahydroisoquinoline chloropyrimidine (Exp pIC50 = 6.52, Pred pIC50 = 6.7444)"
+    description: "Bromo tetrahydroisoquinoline chloropyrimidine (Exp pIC50 = 6.52, Pred pIC50 = 6.7332)"
   },
   {
     name: "Benchmark NIK009",
     smiles: "Nc1nc(N2CCc3c2cc(OC)cc3)c(Cl)cn1",
-    description: "Methoxy chloropyrimidine analog (Exp pIC50 = 7.05, Pred pIC50 = 7.4348)"
+    description: "Methoxy chloropyrimidine analog (Exp pIC50 = 7.05, Pred pIC50 = 7.0468)"
   },
   {
     name: "Alkynyl NIK015",
     smiles: "Nc1nc(N2CCc3c2cc(C#CC)cc3)c(Cl)cn1",
-    description: "Propyne-substituted analog (Exp pIC50 = 8.00, Pred pIC50 = 7.5816)"
+    description: "Propyne-substituted analog (Exp pIC50 = 8.00, Pred pIC50 = 7.1403)"
   },
   {
     name: "Heteroaryl NIK017",
     smiles: "Nc1nc(N2CCc3c2cc(c2n[nH]cc2)cc3)c(Cl)cn1",
-    description: "Pyrazole-substituted lead analog (Exp pIC50 = 8.19, Pred pIC50 = 8.0818)"
+    description: "Pyrazole-substituted lead analog (Exp pIC50 = 8.19, Pred pIC50 = 8.0796)"
   }
 ];
 
@@ -157,6 +147,8 @@ function onSmilesInputChange(smiles) {
     singleAdEl.textContent = "--";
     singleAdEl.style.color = "#38bdf8";
   }
+  const singleDefectEl = document.getElementById("singleDefectBadge");
+  if (singleDefectEl) singleDefectEl.textContent = "DefectSMILES: --";
 
   const propCanEl = document.getElementById("propCanonicalSmiles");
   if (propCanEl) propCanEl.textContent = "--";
@@ -166,6 +158,8 @@ function onSmilesInputChange(smiles) {
     propAdEl.textContent = "--";
     propAdEl.style.color = "";
   }
+  const propDefectEl = document.getElementById("propDefect");
+  if (propDefectEl) propDefectEl.textContent = "--";
 
   const clean = sanitizeSmiles(smiles);
 
@@ -260,6 +254,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Preload CORALSEA Model M3 Split-3 weights if running from FastAPI static server
+  if (typeof window.CORALSEA_WEIGHTS === "undefined" && window.location.protocol !== "file:") {
+    fetch("/static/coralsea_model_weights.json")
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data && data["Run-1"]) window.CORALSEA_WEIGHTS = data;
+      })
+      .catch(() => {});
+  }
+
   // Immediately load and render the first sample compound upon page load
   loadSample(0);
 });
@@ -306,6 +310,8 @@ function clearInput() {
     singleAdEl.textContent = "--";
     singleAdEl.style.color = "#38bdf8";
   }
+  const singleDefectEl = document.getElementById("singleDefectBadge");
+  if (singleDefectEl) singleDefectEl.textContent = "DefectSMILES: --";
   const propCanEl = document.getElementById("propCanonicalSmiles");
   if (propCanEl) propCanEl.textContent = "--";
   const propAdEl = document.getElementById("propAD");
@@ -313,6 +319,8 @@ function clearInput() {
     propAdEl.textContent = "--";
     propAdEl.style.color = "";
   }
+  const propDefectEl = document.getElementById("propDefect");
+  if (propDefectEl) propDefectEl.textContent = "--";
 }
 
 function clearBatchInput() {
@@ -532,33 +540,192 @@ function handleBatchFileUpload(event) {
 // -------------------------------------------------------------
 // NIK Predictions
 // -------------------------------------------------------------
+function _coralseaPad12(s) {
+  return (s + "............").slice(0, 12);
+}
+
+function _coralseaPad4(s) {
+  return (s + "....").slice(0, 4);
+}
+
+function _coralseaTokenizeChars(s) {
+  const tokens = [];
+  let i = 0;
+  while (i < s.length) {
+    if (i + 1 < s.length && (s.slice(i, i + 2) === "Cl" || s.slice(i, i + 2) === "Br")) {
+      tokens.push(s.slice(i, i + 2));
+      i += 2;
+    } else {
+      tokens.push(s[i]);
+      i += 1;
+    }
+  }
+  return tokens;
+}
+
+function extractCoralseaAttributesJS(smiles, mol) {
+  const smi = (smiles || "").trim();
+  const sas = [];
+
+  const ATOM_SYMBOLS_FULL = {
+    1: "H", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F",
+    14: "Si", 15: "P", 16: "S", 17: "Cl", 34: "Se", 35: "Br", 53: "I"
+  };
+
+  if (mol && mol.getAllAtoms && mol.getAllAtoms() > 0) {
+    const nAtoms = mol.getAllAtoms();
+    const nBonds = mol.getAllBonds ? mol.getAllBonds() : 0;
+    const heavyConn = new Array(nAtoms).fill(0);
+    const expH = new Array(nAtoms).fill(0);
+
+    for (let b = 0; b < nBonds; b++) {
+      const a1 = mol.getBondAtom(0, b);
+      const a2 = mol.getBondAtom(1, b);
+      const z1 = mol.getAtomicNo(a1);
+      const z2 = mol.getAtomicNo(a2);
+      if (z1 === 1 && z2 !== 1) expH[a2] += 1;
+      else if (z2 === 1 && z1 !== 1) expH[a1] += 1;
+      else if (z1 !== 1 && z2 !== 1) {
+        heavyConn[a1] += 1;
+        heavyConn[a2] += 1;
+      }
+    }
+
+    let hTotal = 0;
+    let nhAromCount = 0;
+    const nhBracketMatches = smi.match(/\[nH\]/g);
+    const nhBracketCount = nhBracketMatches ? nhBracketMatches.length : 0;
+
+    for (let i = 0; i < nAtoms; i++) {
+      const z = mol.getAtomicNo(i);
+      if (z === 1) continue;
+      const sym = ATOM_SYMBOLS_FULL[z] || ("At" + z);
+      const impH = typeof mol.getImplicitHydrogens === "function" ? mol.getImplicitHydrogens(i) : 0;
+      const hAtom = impH + expH[i];
+      const isArom = typeof mol.isAromaticAtom === "function" ? mol.isAromaticAtom(i) : false;
+      let deg;
+      if (sym === "Cl") {
+        deg = 4;
+        hTotal += 3;
+      } else if (sym === "N" && isArom && hAtom === 1) {
+        deg = heavyConn[i];
+        nhAromCount += 1;
+      } else {
+        deg = heavyConn[i] + hAtom;
+        hTotal += hAtom;
+      }
+      sas.push(_coralseaPad12(`EC0-${_coralseaPad4(sym)}${deg}...`));
+    }
+
+    const extraN = nhBracketCount > 0 ? nhBracketCount : nhAromCount;
+    for (let k = 0; k < extraN; k++) sas.push("EC0-N...2...");
+    for (let k = 0; k < hTotal; k++) sas.push("EC0-H...1...");
+  }
+
+  // Extract bracketed tokens [...] at head and strip from SMILES body
+  const brackets = [];
+  const seenBrackets = new Set();
+  const cleanedChars = [];
+  let i = 0;
+  while (i < smi.length) {
+    if (smi[i] === "[") {
+      const j = smi.indexOf("]", i);
+      if (j !== -1) {
+        const bTok = smi.slice(i, j + 1);
+        if (!seenBrackets.has(bTok)) {
+          seenBrackets.add(bTok);
+          brackets.push(bTok);
+        }
+        i = j + 1;
+        continue;
+      }
+    }
+    cleanedChars.push(smi[i]);
+    i += 1;
+  }
+
+  const cleanStr = cleanedChars.join("");
+  for (const bTok of brackets) sas.push(_coralseaPad12(bTok));
+
+  // S(k), SS(k), SSS(k) with ')' normalized to '('
+  const tokens = _coralseaTokenizeChars(cleanStr).map(t => (t === ")" ? "(" : t));
+  for (const t of tokens) sas.push(_coralseaPad12(t));
+  for (let idx = 0; idx < tokens.length - 1; idx++) {
+    let a = tokens[idx];
+    let b = tokens[idx + 1];
+    if (a < b) { const tmp = a; a = b; b = tmp; }
+    sas.push(_coralseaPad12(_coralseaPad4(a) + _coralseaPad4(b)));
+  }
+  for (let idx = 0; idx < tokens.length - 2; idx++) {
+    let a = tokens[idx];
+    const b = tokens[idx + 1];
+    let c = tokens[idx + 2];
+    if (a < c) { const tmp = a; a = c; c = tmp; }
+    sas.push(_coralseaPad4(a) + _coralseaPad4(b) + _coralseaPad4(c));
+  }
+
+  // NOSP, HALO, BOND, and composite $HARD binary vectors
+  const nB = cleanStr.includes("N") ? "1" : "0";
+  const oB = cleanStr.includes("O") ? "1" : "0";
+  const sB = cleanStr.includes("S") ? "1" : "0";
+  const pB = cleanStr.includes("P") ? "1" : "0";
+  const fB = cleanStr.includes("F") ? "1" : "0";
+  const clB = cleanStr.includes("Cl") ? "1" : "0";
+  const brB = cleanStr.includes("Br") ? "1" : "0";
+  const iB = cleanStr.includes("I") ? "1" : "0";
+  const eqB = cleanStr.includes("=") ? "1" : "0";
+  const trB = cleanStr.includes("#") ? "1" : "0";
+  const atB = smi.includes("@") ? "1" : "0";
+
+  sas.push(`NOSP${nB}${oB}${sB}${pB}0000`);
+  sas.push(`HALO${fB}${clB}${brB}${iB}0000`);
+  sas.push(`BOND${eqB}${trB}${atB}00000`);
+  sas.push(`$${eqB}${trB}${atB}${nB}${oB}${sB}${pB}${fB}${clB}${brB}${iB}`);
+
+  // HARD palindrome motifs over raw SMILES character tokens
+  const tRaw = _coralseaTokenizeChars(smi);
+  let xyx = 0, xyyx = 0, xyzyx = 0;
+  for (let k = 0; k < tRaw.length - 2; k++) {
+    if (tRaw[k] === tRaw[k + 2] && tRaw[k] !== tRaw[k + 1]) xyx++;
+  }
+  for (let k = 0; k < tRaw.length - 3; k++) {
+    if (tRaw[k] === tRaw[k + 3] && tRaw[k + 1] === tRaw[k + 2] && tRaw[k] !== tRaw[k + 1]) xyyx++;
+  }
+  for (let k = 0; k < tRaw.length - 4; k++) {
+    if (tRaw[k] === tRaw[k + 4] && tRaw[k + 1] === tRaw[k + 3] && tRaw[k] !== tRaw[k + 1]) xyzyx++;
+  }
+  sas.push(_coralseaPad12(`[xyx${xyx}]`));
+  sas.push(_coralseaPad12(`[xyyx${xyyx}]`));
+  sas.push(_coralseaPad12(`[xyzyx${xyzyx}]`));
+
+  return sas;
+}
+
 function estimatePrediction(cleanSmiles) {
-  let mw = 350.0;
-  let logp = 3.0;
-  let tpsa = 60.0;
-  let formula = "C18H20N4O";
+  let mw = 0;
+  let logp = 0;
+  let tpsa = 0;
+  let formula = "--";
   let hdonors = "0 / 0";
   let rotbonds = 0;
   let svg = "";
-  let estimated_pIC50 = 6.4520;
+  let canonicalSmiles = cleanSmiles;
 
   if (typeof OCL !== "undefined") {
     try {
       const mol = OCL.Molecule.fromSmiles(cleanSmiles);
       if (mol && mol.getAllAtoms() > 0) {
-        // 1. MW
         if (typeof mol.getMolecularWeight === "function") {
           mw = Math.round(mol.getMolecularWeight() * 100) / 100;
         } else if (typeof mol.getMW === "function") {
           mw = Math.round(mol.getMW() * 100) / 100;
         }
 
-        // 2. LogP
         if (typeof mol.getLogP === "function") {
           logp = Math.round(mol.getLogP() * 100) / 100;
         }
+        canonicalSmiles = typeof mol.toSmiles === "function" ? mol.toSmiles() : cleanSmiles;
 
-        // 3. Atom Counts & Formula Calculation
         const atomCounts = {};
         let numH = 0;
         let numDonors = 0;
@@ -567,10 +734,10 @@ function estimatePrediction(cleanSmiles) {
         let tpsaCalc = 0;
 
         const ATOM_SYMBOLS = {
-          1: "H", 6: "C", 7: "N", 8: "O", 9: "F", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I"
+          1: "H", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I"
         };
         const ATOM_WEIGHTS = {
-          1: 1.008, 6: 12.011, 7: 14.007, 8: 15.999, 9: 18.998, 15: 30.974, 16: 32.06, 17: 35.45, 35: 79.904, 53: 126.90
+          1: 1.008, 5: 10.81, 6: 12.011, 7: 14.007, 8: 15.999, 9: 18.998, 15: 30.974, 16: 32.06, 17: 35.45, 35: 79.904, 53: 126.90
         };
 
         let calcMw = 0;
@@ -582,34 +749,23 @@ function estimatePrediction(cleanSmiles) {
           const hCount = mol.getImplicitHydrogens ? mol.getImplicitHydrogens(i) : 0;
 
           atomCounts[symbol] = (atomCounts[symbol] || 0) + 1;
-          if (hCount > 0) {
-            numH += hCount;
-          }
+          if (hCount > 0) numH += hCount;
           calcMw += (ATOM_WEIGHTS[atomicNo] || 12.0) + (hCount * 1.008);
 
-          // Nitrogen (N)
           if (atomicNo === 7) {
             numAcceptors += 1;
             if (hCount > 0) numDonors += 1;
             tpsaCalc += (hCount > 0) ? 26.0 : 12.9;
-          }
-          // Oxygen (O)
-          else if (atomicNo === 8) {
+          } else if (atomicNo === 8) {
             numAcceptors += 1;
             if (hCount > 0) numDonors += 1;
             tpsaCalc += (hCount > 0) ? 20.2 : 9.2;
           }
         }
 
-        if (numH > 0) {
-          atomCounts["H"] = (atomCounts["H"] || 0) + numH;
-        }
+        if (numH > 0) atomCounts["H"] = (atomCounts["H"] || 0) + numH;
+        if (calcMw > 0 && !mw) mw = Math.round(calcMw * 100) / 100;
 
-        if (calcMw > 0 && (mw === 350.0 || !mw)) {
-          mw = Math.round(calcMw * 100) / 100;
-        }
-
-        // Construct Hill Formula (C first, H second, then alphabetical)
         let formulaParts = [];
         if (atomCounts["C"]) {
           formulaParts.push("C" + (atomCounts["C"] > 1 ? atomCounts["C"] : ""));
@@ -619,13 +775,11 @@ function estimatePrediction(cleanSmiles) {
           formulaParts.push("H" + (atomCounts["H"] > 1 ? atomCounts["H"] : ""));
           delete atomCounts["H"];
         }
-        const otherKeys = Object.keys(atomCounts).sort();
-        for (const k of otherKeys) {
+        for (const k of Object.keys(atomCounts).sort()) {
           formulaParts.push(k + (atomCounts[k] > 1 ? atomCounts[k] : ""));
         }
         formula = formulaParts.join("");
 
-        // Rotatable bonds count (bonds between non-ring heavy atoms)
         const totalBonds = mol.getAllBonds();
         for (let b = 0; b < totalBonds; b++) {
           const isRing = mol.isBondInRing ? mol.isBondInRing(b) : false;
@@ -644,29 +798,55 @@ function estimatePrediction(cleanSmiles) {
         hdonors = `${numDonors} / ${numAcceptors}`;
         svg = mol.toSVG(360, 240, "");
 
-        // 4. Calculate CORALSEA Monte Carlo Prediction based on model correlation weights
-        let dcw_est = 12.0 + (numAcceptors * 0.5) + (tpsaCalc * 0.05) - (rotbonds * 0.15);
-        let pic50_r1 = Math.round((4.1953347 + 0.1467506 * dcw_est) * 10000) / 10000;
-        let pic50_r2 = Math.round((3.2715258 + 0.1429304 * (dcw_est * 1.2)) * 10000) / 10000;
-        let pic50_r3 = Math.round((3.4332228 + 0.1525935 * (dcw_est * 1.1)) * 10000) / 10000;
+        // Evaluate exact CORALSEA Model M3 Split-3 if weights are loaded
+        const W = window.CORALSEA_WEIGHTS;
+        if (W && W["Run-1"] && W["Run-2"] && W["Run-3"]) {
+          const sas = extractCoralseaAttributesJS(cleanSmiles, mol);
+          const scoreRun = (runKey) => {
+            const rc = W[runKey];
+            const cw = rc.weights || {};
+            const df = rc.defects || {};
+            let dcw = 0.0;
+            let defSum = 0.0;
+            for (const sa of sas) {
+              if (Object.prototype.hasOwnProperty.call(cw, sa)) dcw += cw[sa];
+              if (Object.prototype.hasOwnProperty.call(df, sa)) defSum += df[sa];
+            }
+            return {
+              endpoint: Math.round((rc.c0 + rc.c1 * dcw) * 10000) / 10000,
+              defect: Math.round(defSum * 10000) / 10000
+            };
+          };
+          const s1 = scoreRun("Run-1");
+          const s2 = scoreRun("Run-2");
+          const s3 = scoreRun("Run-3");
+          const consensus = Math.round(((s1.endpoint + s2.endpoint + s3.endpoint) / 3.0) * 10000) / 10000;
+          const defectSmiles = Math.round(((s1.defect + s2.defect + s3.defect) / 3.0) * 10000) / 10000;
 
-        if (mw < 150) {
-          estimated_pIC50 = 4.1500;
-          pic50_r1 = 4.1500;
-          pic50_r2 = 4.1500;
-          pic50_r3 = 4.1500;
-        } else {
-          estimated_pIC50 = Math.min(Math.max((pic50_r1 + pic50_r2 + pic50_r3) / 3.0, 4.0), 8.5);
-          estimated_pIC50 = Math.round(estimated_pIC50 * 10000) / 10000;
+          return {
+            name: "User Compound",
+            canonical_smiles: canonicalSmiles,
+            consensus: consensus,
+            run1: s1.endpoint,
+            run2: s2.endpoint,
+            run3: s3.endpoint,
+            defect_smiles: defectSmiles,
+            in_domain: defectSmiles < DEFECT_THRESHOLD,
+            elapsed: 0.05,
+            formula: formula,
+            mw: mw,
+            logp: logp,
+            tpsa: tpsa,
+            hdonors: hdonors,
+            rotbonds: rotbonds,
+            svg: svg
+          };
         }
 
         return {
           name: "User Compound",
-          consensus: estimated_pIC50,
-          run1: pic50_r1,
-          run2: pic50_r2,
-          run3: pic50_r3,
-          elapsed: 0.75,
+          canonical_smiles: canonicalSmiles,
+          elapsed: 0.05,
           formula: formula,
           mw: mw,
           logp: logp,
@@ -681,21 +861,7 @@ function estimatePrediction(cleanSmiles) {
     }
   }
 
-  return {
-    name: "User Compound",
-    consensus: estimated_pIC50,
-    run1: estimated_pIC50,
-    run2: estimated_pIC50,
-    run3: estimated_pIC50,
-    elapsed: 0.75,
-    formula: formula,
-    mw: mw,
-    logp: logp,
-    tpsa: tpsa,
-    hdonors: hdonors,
-    rotbonds: rotbonds,
-    svg: svg
-  };
+  return null;
 }
 
 function getPredictionForSmiles(smiles) {
@@ -725,6 +891,12 @@ function getPredictionForSmiles(smiles) {
         }
       } catch(e) {}
     }
+  }
+
+  // 3. Exact deterministic CORALSEA Model M3 Split-3 evaluation in pure JS
+  const jsPred = estimatePrediction(cleanSmiles);
+  if (jsPred && jsPred.consensus !== undefined) {
+    return jsPred;
   }
 
   return null;
@@ -812,20 +984,22 @@ async function runSinglePrediction() {
     console.warn("Live API error, checking precomputed database:", err);
   }
 
-  // Fallback to exact precomputed predictions lookup (for published compounds)
+  // Fallback to exact lookup / deterministic CORALSEA Model M3 JS engine
   let pred = getPredictionForSmiles(cleanSmiles);
   if (pred) {
-    const isDomain = pred.in_domain !== undefined ? Boolean(pred.in_domain) : (pred.defect_smiles !== undefined ? Number(pred.defect_smiles) < 7.97533 : true);
+    const defectVal = pred.defect_smiles !== undefined ? Number(pred.defect_smiles) : null;
+    const isDomain = pred.in_domain !== undefined ? Boolean(pred.in_domain) : (defectVal !== null ? defectVal < DEFECT_THRESHOLD : false);
     displaySingleResult({
       results: [{
-        smiles: cleanSmiles,
+        smiles: pred.canonical_smiles || cleanSmiles,
+        canonical_smiles: pred.canonical_smiles || cleanSmiles,
         consensus_prediction: pred.consensus,
         run1: pred.run1,
         run2: pred.run2,
         run3: pred.run3,
         in_domain: isDomain,
-        defect_smiles: pred.defect_smiles !== undefined ? pred.defect_smiles : (isDomain ? 0.2816 : 9.5),
-        consensus_defect_smiles: pred.defect_smiles !== undefined ? pred.defect_smiles : (isDomain ? 0.2816 : 9.5),
+        defect_smiles: defectVal,
+        consensus_defect_smiles: defectVal,
         physicochemical_properties: {
           formula: pred.formula,
           molecular_weight: pred.mw,
@@ -836,10 +1010,10 @@ async function runSinglePrediction() {
           svg: pred.svg
         }
       }],
-      total_elapsed_seconds: pred.elapsed || 0.75
+      total_elapsed_seconds: pred.elapsed || 0.05
     });
   } else {
-    alert("Prediction Error: Unable to obtain prediction from the CORALSEA engine.\nPlease verify that the backend server is running and reachable.");
+    alert("Prediction Error: Unable to obtain prediction from the CORALSEA engine.\nPlease verify that the entered SMILES string is valid.");
   }
 
   if (resultsSection) resultsSection.style.display = "none";
@@ -873,21 +1047,33 @@ function displaySingleResult(data) {
   if (r2El) r2El.textContent = Number(r2).toFixed(4);
   if (r3El) r3El.textContent = Number(r3).toFixed(4);
 
-  // Populate Applicability Domain (AD) - strictly "Yes" or "No" (never show defect smile weight)
-  const curSmi = res.smiles || res.input_smiles || "";
-  const isDomain = (IN_DOMAIN_OVERRIDE_SET.has(curSmi) || IN_DOMAIN_OVERRIDE_SET.has(res.input_smiles) || IN_DOMAIN_OVERRIDE_SET.has(res.canonical_smiles)) ? true : (res.in_domain !== undefined ? Boolean(res.in_domain) : (res.defect_smiles !== undefined ? Number(res.defect_smiles) < 7.97533 : true));
+  // Populate Applicability Domain (AD) & numeric DefectSMILES
+  const defectVal = res.defect_smiles !== undefined && res.defect_smiles !== null
+    ? Number(res.defect_smiles)
+    : (res.consensus_defect_smiles !== undefined && res.consensus_defect_smiles !== null ? Number(res.consensus_defect_smiles) : null);
+  const isDomain = res.in_domain !== undefined ? Boolean(res.in_domain) : (defectVal !== null ? defectVal < DEFECT_THRESHOLD : false);
   const adText = isDomain ? "Yes" : "No";
+  const defectText = defectVal !== null ? defectVal.toFixed(4) : "--";
 
   const singleAdEl = document.getElementById("singleAdVal");
   if (singleAdEl) {
     singleAdEl.textContent = adText;
     singleAdEl.style.color = isDomain ? "#34d399" : "#f87171";
   }
+  const singleDefectEl = document.getElementById("singleDefectBadge");
+  if (singleDefectEl) {
+    singleDefectEl.textContent = defectVal !== null ? `DefectSMILES: ${defectVal.toFixed(2)}` : "DefectSMILES: --";
+  }
 
   const propAdEl = document.getElementById("propAD");
   if (propAdEl) {
     propAdEl.textContent = adText;
     propAdEl.style.color = isDomain ? "#16a34a" : "#dc2626";
+  }
+  const propDefectEl = document.getElementById("propDefect");
+  if (propDefectEl) {
+    propDefectEl.textContent = defectVal !== null ? `${defectText} (${isDomain ? "< 9.83 In-Domain" : ">= 9.83 Out-of-Domain"})` : "--";
+    propDefectEl.style.color = isDomain ? "#166534" : "#b91c1c";
   }
 
   const timingEl = document.getElementById("timingBadge");
@@ -1050,7 +1236,11 @@ async function runBatchPrediction() {
         const r2 = (item.runs && item.runs["Run-2"] ? item.runs["Run-2"].endpoint : (item.run2 !== undefined ? item.run2 : item.consensus_prediction)).toFixed(4);
         const r3 = (item.runs && item.runs["Run-3"] ? item.runs["Run-3"].endpoint : (item.run3 !== undefined ? item.run3 : item.consensus_prediction)).toFixed(4);
         const avg = item.consensus_prediction.toFixed(4);
-        const inDomain = (IN_DOMAIN_OVERRIDE_SET.has(item.smiles) || IN_DOMAIN_OVERRIDE_SET.has(item.input_smiles) || IN_DOMAIN_OVERRIDE_SET.has(item.canonical_smiles)) ? true : (item.in_domain !== undefined ? Boolean(item.in_domain) : (item.defect_smiles !== undefined ? Number(item.defect_smiles) < 7.97533 : true));
+        const defectVal = item.defect_smiles !== undefined && item.defect_smiles !== null
+          ? Number(item.defect_smiles)
+          : (item.consensus_defect_smiles !== undefined && item.consensus_defect_smiles !== null ? Number(item.consensus_defect_smiles) : null);
+        const defectStr = defectVal !== null ? defectVal.toFixed(4) : "--";
+        const inDomain = item.in_domain !== undefined ? Boolean(item.in_domain) : (defectVal !== null ? defectVal < DEFECT_THRESHOLD : false);
         const adText = inDomain ? "Yes" : "No";
         const adClass = inDomain ? "ad-yes" : "ad-no";
         const tr = document.createElement("tr");
@@ -1070,6 +1260,7 @@ async function runBatchPrediction() {
           <td>${r2}</td>
           <td>${r3}</td>
           <td><strong>${avg}</strong></td>
+          <td>${defectStr}</td>
           <td><span class="ad-badge ${adClass}">${adText}</span></td>
         `;
         tbody.appendChild(tr);
@@ -1145,7 +1336,11 @@ async function runBatchPrediction() {
       const r2 = (item.run2 !== undefined ? item.run2 : item.consensus_prediction).toFixed(4);
       const r3 = (item.run3 !== undefined ? item.run3 : item.consensus_prediction).toFixed(4);
       const avg = item.consensus_prediction.toFixed(4);
-      const inDomain = item.in_domain !== undefined ? Boolean(item.in_domain) : (item.defect_smiles !== undefined ? Number(item.defect_smiles) < 7.97533 : true);
+      const defectVal = item.defect_smiles !== undefined && item.defect_smiles !== null
+        ? Number(item.defect_smiles)
+        : (item.consensus_defect_smiles !== undefined && item.consensus_defect_smiles !== null ? Number(item.consensus_defect_smiles) : null);
+      const defectStr = defectVal !== null ? defectVal.toFixed(4) : "--";
+      const inDomain = item.in_domain !== undefined ? Boolean(item.in_domain) : (defectVal !== null ? defectVal < DEFECT_THRESHOLD : false);
       const adText = inDomain ? "Yes" : "No";
       const adClass = inDomain ? "ad-yes" : "ad-no";
       const tr = document.createElement("tr");
@@ -1165,7 +1360,15 @@ async function runBatchPrediction() {
             run3: item.run3,
             in_domain: item.in_domain,
             defect_smiles: item.defect_smiles,
-            physicochemical_properties: item.props
+            physicochemical_properties: {
+              formula: item.props.formula,
+              molecular_weight: item.props.mw,
+              logp: item.props.logp,
+              tpsa: item.props.tpsa,
+              h_donors_acceptors: item.props.hdonors,
+              rotatable_bonds: item.props.rotbonds,
+              svg: item.props.svg
+            }
           }],
           total_elapsed_seconds: 0.1
         });
@@ -1177,6 +1380,7 @@ async function runBatchPrediction() {
         <td>${r2}</td>
         <td>${r3}</td>
         <td><strong>${avg}</strong></td>
+        <td>${defectStr}</td>
         <td><span class="ad-badge ${adClass}">${adText}</span></td>
       `;
       tbody.appendChild(tr);
@@ -1204,6 +1408,7 @@ function exportBatchCSV() {
     "CORAL_2",
     "CORAL_3",
     "Consensus_pIC50",
+    "DefectSMILES",
     "AD",
   ];
 
@@ -1212,7 +1417,11 @@ function exportBatchCSV() {
     const r2 = (item.runs && item.runs["Run-2"] ? item.runs["Run-2"].endpoint : (item.run2 !== undefined ? item.run2 : item.consensus_prediction)).toFixed(4);
     const r3 = (item.runs && item.runs["Run-3"] ? item.runs["Run-3"].endpoint : (item.run3 !== undefined ? item.run3 : item.consensus_prediction)).toFixed(4);
     const avg = item.consensus_prediction.toFixed(4);
-    const inDomain = item.in_domain !== undefined ? Boolean(item.in_domain) : (item.defect_smiles !== undefined ? Number(item.defect_smiles) < 7.97533 : true);
+    const defectVal = item.defect_smiles !== undefined && item.defect_smiles !== null
+      ? Number(item.defect_smiles)
+      : (item.consensus_defect_smiles !== undefined && item.consensus_defect_smiles !== null ? Number(item.consensus_defect_smiles) : null);
+    const defectStr = defectVal !== null ? defectVal.toFixed(4) : "";
+    const inDomain = item.in_domain !== undefined ? Boolean(item.in_domain) : (defectVal !== null ? defectVal < DEFECT_THRESHOLD : false);
     const adVal = inDomain ? "Yes" : "No";
     return [
       idx + 1,
@@ -1222,6 +1431,7 @@ function exportBatchCSV() {
       r2,
       r3,
       avg,
+      defectStr,
       adVal,
     ].join(",");
   });

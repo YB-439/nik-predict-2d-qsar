@@ -28,7 +28,7 @@ IIC is the Index of ideality of correlation [3]
 A criterion of predictability of QSAR models for skin permeability?
 Science of The Total Environment, 586 (2017) 466-472
 
-Number of epochs of optimization is 13
+Number of epochs of optimization is 12
 Number of probes of optimization is 1
 Weight for dr in balance of correlations is 0.1
 Start step of the optimization is 0.5*CW(SA)
@@ -58,4 +58,4 @@ The dr-weight is 0.1
 
 
 Trshd:Nact :  ns :         rs2:       ss :    fs :  nc :         rc2:       sc :    fc :  nt :         rt2:       st :    ft :      CCC   :      Rm2av :      IIC   : W% :N111:N110:N101:N100: SplitDefect:NormSpltDef
-    1:  205:   36:      0.6019:     0.669:     51:   35:      0.6094:     0.812:     51:   36:      0.8563:     0.250:    203:      0.5582:      0.7071:      0.6845:  93: 190:   2:  10:   3:   135.75000:    0.00000
+    1:  194:   30:      0.5256:     0.591:     31:   30:      0.5981:     0.893:     42:   35:      0.7168:     0.367:     84:      0.6490:      0.5761:      0.6703:  93: 180:   3:   9:   2:   149.19000:    0.00000

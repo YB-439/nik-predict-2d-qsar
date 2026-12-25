@@ -94,11 +94,20 @@ try:
 except Exception:
     pass
 
+weights_file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coralsea_model_weights.json")
+if not os.path.exists(weights_file_path):
+    weights_file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "static", "coralsea_model_weights.json")
+coralsea_weights_json = "{}"
+if os.path.exists(weights_file_path):
+    with open(weights_file_path, "r", encoding="utf-8") as f:
+        coralsea_weights_json = json.dumps(json.load(f))
+
 embedded_engine_js = f"""
 <script src="https://unpkg.com/openchemlib@8.6.0/dist/openchemlib-full.js"></script>
 <script>
 window.CORAL_CLOUD_API = {json.dumps(cloud_api_url)};
 const EXACT_PREDICTIONS = {exact_predictions_json};
+window.CORALSEA_WEIGHTS = {coralsea_weights_json};
 </script>
 <script>
 {app_js}

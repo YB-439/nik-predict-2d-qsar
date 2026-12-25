@@ -5,40 +5,40 @@ Representation of molecular structure by
 
 Correlation coefficients for the Active TRAINING SET
  Threshold:Probe  1: Average  :Dispersion
-         1:  0.6019:    0.6019:    0.0000
+         1:  0.5256:    0.5256:    0.0000
 
 The preferable number of epochs of the Monte Carlo optimization for the active TRAINING SET
  Threshold:Probe  1: Average  :Dispersion
-         1:      14:     14.00:      0.00
+         1:      13:     13.00:      0.00
 
 Correlation coefficients for the passive Training SET
  Threshold:Probe  1: Average  :Dispersion
-         1:  0.8704:    0.8704:    0.0000
+         1:  0.7203:    0.7203:    0.0000
 
 The preferable number of epochs of the Monte Carlo optimization for the passive training SET
  Threshold:Probe  1: Average  :Dispersion
-         1:       7:      7.00:      0.00
+         1:       5:      5.00:      0.00
 
 
-Preferable threshold T*=1  Preferable average number of epochs   N*=  7.0   Average R2 for calibration set =   0.8704
+Preferable threshold T*=1  Preferable average number of epochs   N*=  5.0   Average R2 for calibration set =   0.7203
 
 Root-mean-square error for the active TRAINING SET
  Threshold:Probe  1: Average  :Dispersion
-         1:  0.6695:    0.6695:    0.0000
+         1:  0.5906:    0.5906:    0.0000
 
 The preferable number of epochs of the Monte Carlo optimization for the active TRAINING SET
  Threshold:Probe  1: Average  :Dispersion
-         1:      14:     14.00:      0.00
+         1:      13:     13.00:      0.00
 
 Root-mean-square error for the passive training SET
  Threshold:Probe  1: Average  :Dispersion
-         1:  0.2258:    0.2258:    0.0000
+         1:  0.3629:    0.3629:    0.0000
 
 The preferable number of epochs of the Monte Carlo optimization for the passive training SET
  Threshold:Probe  1: Average  :Dispersion
-         1:       6:      6.00:      0.00
+         1:       2:      2.00:      0.00
 
-Preferable threshold T*=1  Preferable average number of epochs   N*=  6.0   Average RMSE for calibration set =   0.2258
+Preferable threshold T*=1  Preferable average number of epochs   N*=  2.0   Average RMSE for calibration set =   0.3629
 
 IMPORTANT:
 Ideal result if the preferable threshold is the same for correlation

@@ -15,7 +15,7 @@ The nc, r2c, sc, and Fc are statistical characteristics of invisible training se
 The nt, r2t, st, and Ft are statistical characteristics of calibration set.
 The Rm2 metric should be > 0.5 [1]
 [1] PK Ojha,I Mitra, RN Das,K Roy,Chemometr Intell Lab 107(2011)194-205]
-The number of epochs of optimization is 13
+The number of epochs of optimization is 12
 The number of probes of optimization is 1
 The threshold (Thrshd) from 1 to 1
 Start step of the optimization is 0.5*CW(SA)
@@ -39,5 +39,5 @@ The dr-weight is 0.1
 
 
 Trshd:Nact :Probe:  ns :         rs2:       ss :    fs :  nc :         rc2:       sc :    fc :  nt :         rt2:       st :    ft :    Rm2
-    1:  205:    1:   36:      0.6019:     0.669:     51:   35:      0.6094:     0.812:     51:   36:      0.8563:     0.250:    203:      0.7071
-    1:     :     :     :      0.6019:     0.669:     51:     :      0.6094:     0.812:     51:     :      0.8563:     0.250:    203:      0.7071
+    1:  194:    1:   30:      0.5256:     0.591:     31:   30:      0.5981:     0.893:     42:   35:      0.7168:     0.367:     84:      0.5761
+    1:     :     :     :      0.5256:     0.591:     31:     :      0.5981:     0.893:     42:     :      0.7168:     0.367:     84:      0.5761
